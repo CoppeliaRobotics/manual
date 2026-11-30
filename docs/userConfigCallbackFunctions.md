@@ -6,7 +6,7 @@ A [customization script](customizationScripts.md) that includes a user config ca
 
 *[Configuration dialog icon]*
 
-For convenience, the icon is also displayed for the customization script's parent. When double-clicked, the user config callback function is triggered. This can be used as a convenient way of displaying a [custom user interface](customUserInterfaces.md), that is specific to the [object](objects.md)/[model](models.md) the customization script refers to. User data can be read and written as customData, e.g. sceneObject.customData.myData = sim.app:pack(...).
+For convenience, the icon is also displayed for the customization script's parent. When double-clicked, the user config callback function is triggered. This can be used as a convenient way of displaying a [custom user interface](customUIPlugin.md), that is specific to the [object](objects.md)/[model](models.md) the customization script refers to. User data can be read and written as customData, e.g. sceneObject.customData.myData = sim.app:pack(...).
 
 ```lua
 import 'sim-2'
