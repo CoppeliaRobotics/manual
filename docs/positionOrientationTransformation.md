@@ -63,7 +63,7 @@ that describes a rotation, the orientation of a rigid body, or the orientation o
 
 ![](images/frameRotation.jpg)
 
-*[Rotation matrix in 3D space]*
+*[Rotation in 3D space]*
 
 In the above matrix, unit vectors $\left(X_x, X_y, X_z\right)$, $\left(Y_x, Y_y, Y_z\right)$ and $\left(Z_x, Z_y, Z_z\right)$ represent the reference frame's axes X, Y and Z respectively. In CoppeliaSim, matrices are expressed as [sim.Matrix](simEigen/simEigen.md#Matrix). See also following operations:
 
