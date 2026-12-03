@@ -63,7 +63,7 @@ object = sim.scene.getObject("/objectName{4}")
 
 *Associated* code is code that runs in a [script object](scriptObjects.md), i.e. code that runs in a [simulation-](simulationScripts.md) or [customization script](customizationScripts.md).
 
-In that case, in addition to accessing objects in an **absolute** manner as described above, you can also access them in a **relative** manner (relative to the current script object (*./* ), or relative to the model containing the current script (*:/*)):
+In that case, in addition to accessing objects in an **absolute** manner as described above, you can also access them in a **relative** manner (relative to the current script object (`./`), or relative to the model containing the current script (`:/`)):
 
 ```python
 # from within a simulation- or customization script
