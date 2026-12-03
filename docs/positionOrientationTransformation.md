@@ -109,8 +109,9 @@ In CoppeliaSim, transformation matrices are expressed as [sim.Matrix](simEigen/s
 import 'sim-2'
 
 local tr = sim.Pose:totransform(p)
-local trTransposed = tr:transposed()
-local p = sim.Pose:fromtransform(tr)
+local rot = tr:block(1, 1, 3, 3)
+local pos = tr:block(1, 4, 3, 1)
+local pose = sim.Pose:fromtransform(tr)
 ```
 
 ## <a id="pose"></a>Poses
@@ -120,9 +121,9 @@ local p = sim.Pose:fromtransform(tr)
 ```lua
 import 'sim-2'
 
-local p = sim.Pose:fromtransform(tr)
-local tr = sim.Pose:totransform(p)
-local pos = p.translation
-local quaternion = p.rotation
-local pInversed = p:inv()
+local pose = sim.Pose:fromtransform(tr)
+local tr = sim.Pose:totransform(pose)
+local pos = pose.translation
+local quaternion = pose.rotation
+local poseInversed = pose:inv()
 ```
