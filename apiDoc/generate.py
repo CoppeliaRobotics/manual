@@ -20,7 +20,6 @@ apiDirs_oldVer = [currentDir / '..' / 'en' / 'sim-1'] # older API versions
 apiDir_deprecated_currentVer = currentDir / '..' / 'en' / 'deprecated' # deprecated but in the same API version
 apiDir_all = currentDir / '..' / 'en' / 'sim'
 templatesDir = currentDir / 'templates'
-deprecatedLLMDir = [currentDir / 'LLM' / 'deprecated']
 
 categories = [
     # Order matters. Keep first 4 in place!
@@ -882,39 +881,6 @@ def main():
             #file_w.write(a)
             file_w.write(minify_html.minify(a))
 
-        if docItemType != 'function':
-            llmItem = ''
-            if docItemType == 'method':
-                fn = filename.replace('.htm', '.method')
-            if docItemType == 'property':
-                fn = filename.replace('property_', '')
-                fn = fn.replace('.htm', '.property')
-            nm = LLM_dir / fn
-            with nm.open('w', encoding='utf-8') as file_w:
-                llmItem += 'name: ' + fmpNameRaw
-                llmItem += '\nclass: ' + namespace + obj_name
-                llmItem += '\ndescription: ' + stripHtml(fmpDescription)
-                if docItemType == 'method':
-                    llmItem += '\nlua synopsis: ' + luaSynopsis
-                    llmItem += '\npython synopsis: ' + pythonSynopsis
-                    llmItem += '\ninputs:'
-                    for index, item in enumerate(rawInput):
-                        txt = ul_to_text(item['description'])
-                        if txt.startswith('    -'):
-                            txt = '\n' + txt
-                        llmItem += '\n' + str(index + 1) + '. ' + item['name'] + ': ' + txt
-                    llmItem += '\noutputs:'
-                    for index, item in enumerate(rawOutput):
-                        txt = ul_to_text(item['description'])
-                        if txt.startswith('    -'):
-                            txt = '\n' + txt
-                        llmItem += '\n' + str(index + 1) + '. ' + item['name'] + ': ' + txt
-                if docItemType == 'property':
-                    llmItem += '\ntype: ' + propTypeRaw
-                    llmItem += '\nflags: ' + propFlagsStr
-
-                file_w.write(llmItem)
-
     categoriesMap = {}
     for item in categories:
         #item['cat'] = item['cat'].lower()
@@ -929,10 +895,6 @@ def main():
         apiDir_main = output_base / 'en'
         apiDir_currentVer = output_base / 'en' / currentVer
         apiDir_all = output_base / 'en' / 'sim'
-        LLM_dir = output_base / 'en' / 'LLM'
-        if os.path.exists(LLM_dir):
-            shutil.rmtree(LLM_dir)
-        os.makedirs(LLM_dir)
         # Note: apiDirs_oldVer and apiDir_deprecated_currentVer remain input directories (unchanged)
 
     try:
@@ -1088,7 +1050,6 @@ def main():
     with (templatesDir / 'apiList.htm').open('r') as file_r:
         listTemplate = file_r.read()
 
-    llm_categories = ''
     # First fill items related to methods and properties:
     methodPropCatLinks = ''
     methodPropSection = ''
@@ -1098,17 +1059,11 @@ def main():
         page = item['page']
         obj = item['obj']
         if ( (cat in methodDocItem['categoriesMap']) and (len(methodDocItem['categoriesMap'][cat]['api']) > 0) ) or ( (cat in propertyDocItem['categoriesMap']) and (len(propertyDocItem['categoriesMap'][cat]['api']) > 0) ):
-            llm_category = ''
             title = categoriesMap[cat]['txt']
-            if len(llm_categories) != 0:
-                llm_categories += '\n'
-            llm_categories += 'name: ' + cat
             ti = title
             p = ti.find('.')
             if p != -1:
                 ti = ti[p + 1:]
-            llm_categories += '\ndescription: ' + ti
-            llm_categories += '\nfile: ' + cat + '.category\n'
             methodLinks = ''
             if (cat in methodDocItem['categoriesMap']) and (len(methodDocItem['categoriesMap'][cat]['api']) > 0):
                 catApis = methodDocItem['categoriesMap'][cat]['api']
@@ -1128,14 +1083,6 @@ def main():
                     if len(methodLinks) != 0:
                         methodLinks += '\n'
                     methodLinks += '<a href="' + file + '">' + fullname + '</a>' + e['short']
-
-                    if len(llm_category) > 0:
-                        llm_category += '\n'
-                    llm_category += 'name: ' + rawname + '\n'
-                    llm_category += 'class: ' + e['class'] + '\n'
-                    llm_category += 'type: method\n'
-                    llm_category += 'description: ' + e['short'] + '\n'
-                    llm_category += 'file: ' + Path(file).stem + '.method\n'
 
             propertyLinks = ''
             if (cat in propertyDocItem['categoriesMap']) and (len(propertyDocItem['categoriesMap'][cat]['api']) > 0):
@@ -1160,14 +1107,6 @@ def main():
                         propertyLinks += '\n'
                     propertyLinks += '<a href="' + file + '">' + fullname + '</a>' + e['short']
 
-                    if len(llm_category) > 0:
-                        llm_category += '\n'
-                    llm_category += 'name: ' + rawname + '\n'
-                    llm_category += 'class: ' + e['class'] + '\n'
-                    llm_category += 'type: property\n'
-                    llm_category += 'description: ' + e['short'] + '\n'
-                    llm_category += 'file: ' + Path(file).stem + '.property\n'
-
             methodPropCatLinks += '<li><a href="#methodsAndProperties_' + cat + '">' + title + '</a></li>'
             methodPropSection += '<h2><a name="methodsAndProperties_' + cat + '"></a>'
             for r in oldRefs:
@@ -1179,10 +1118,6 @@ def main():
             methodPropSection += '<code class="language-python-lua coppelia-coppeliasim-script api-list">'
             methodPropSection += methodLinks + propertyLinks
             methodPropSection += '</code><br>'
-
-            nm = LLM_dir / str(cat +'.category')
-            with nm.open('w') as file_w:
-                file_w.write(llm_category)
 
     # Fill items related to functions:
     functionCatLinks = ''
@@ -1224,17 +1159,6 @@ def main():
     nm = apiDir_main / 'apiFunctions.htm'
     with nm.open('w') as file_w:
         file_w.write(minify_html.minify(listTemplate))
-
-    nm = LLM_dir / 'categories.cat'
-    with nm.open('w') as file_w:
-        file_w.write(llm_categories)
-
-    # now copy the deprecated functions for the LLMs:
-    for item in deprecatedLLMDir:
-        for filename in os.listdir(item):
-            if filename.endswith('.deprecated'):
-                src_path = os.path.join(item, filename)
-                shutil.copy2(src_path, LLM_dir)
 
 if __name__ == "__main__":
     main()
