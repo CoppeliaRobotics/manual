@@ -109,7 +109,7 @@ In CoppeliaSim, transformation matrices are expressed as [sim.Matrix](simEigen/s
 import 'sim-2'
 
 local tr = sim.Pose:totransform(p)
-local trTransfosed = tr:transposed()
+local trTransposed = tr:transposed()
 local p = sim.Pose:fromtransform(tr)
 ```
 
