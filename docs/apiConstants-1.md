@@ -6,8 +6,8 @@
 - `sim.objecttype_collection`
 - `sim.objecttype_mesh`
 - `sim.objecttype_texture`
-- See also the
-- function
+
+See also the [`sim.isHandle`](sim-1/simIsHandle.md) function
 
 ## <a id="sceneObjectTypes"></a>Scene object types
 
@@ -23,9 +23,8 @@
 - `sim.sceneobject_visionsensor`
 - `sim.sceneobject_forcesensor`
 - `sim.sceneobject_script`
-- See also the
-- and
-- functions
+
+See also the [`sim.getObjectType`](sim-1/simGetObjectType.md) and `sim.getObjectDescendants` functions
 
 ## <a id="sceneObjectSubTypes"></a>Scene object sub-types
 
@@ -160,8 +159,8 @@
   CANNOT be combined with sim_script_arg_table
 - `sim_script_arg_invalid`
 - `sim_script_arg_table`
-- See also the
-- function.
+
+See also the [`simRegisterScriptCallbackFunction`](sim-1/simRegisterScriptCallbackFunction_cpp.md) function.
 
 ## <a id="renderingAttributes"></a>Rendering attributes
 
@@ -195,8 +194,8 @@
 - `sim.simulation_paused`
 - `sim.simulation_advancing_running`
 - `sim.simulation_advancing_lastbeforestop`
-- See also the
-- function
+
+See also the [`sim.getSimulationState`](sim-1/simGetSimulationState.md) function
 
 ## <a id="scriptTypes"></a>Script types
 
@@ -206,7 +205,8 @@
 - `sim.scripttype_customization`
 - `sim.scripttype_sandbox`
 - `sim.scripttype_passive`
-- See also
+
+See also [`properties`](properties.md)
 
 ## <a id="propertyTypes"></a>Property types
 
@@ -231,7 +231,8 @@
 - `sim.propertytype_table`
 - `sim.propertytype_array`
 - `sim.propertytype_map`
-- See also
+
+See also [`properties`](properties.md)
 
 ## <a id="propertyFlags"></a>Property flags
 
@@ -241,14 +242,16 @@
 - `sim.propertyinfo_modelhashexclude`
 - `sim.propertyinfo_deprecated`
 - `sim.propertyinfo_largedata`
-- See also
+
+See also [`properties`](properties.md)
 
 ## <a id="scriptExecutionOrder"></a>Script execution priority
 
 - `sim.scriptexecorder_first`
 - `sim.scriptexecorder_normal`
 - `sim.scriptexecorder_last`
-- See also
+
+See also [`properties`](properties.md)
 
 ## <a id="specialArgumentValues"></a>Special argument values
 
@@ -337,8 +340,8 @@
   will be rendered by vision sensors too
 - `sim.drawing_overlay`
   will be rendered on top of scene objects
-- See also the
-- function.
+
+See also the [`sim.addDrawingObject`](sim-1/simAddDrawingObject.md) function.
 
 ## <a id="particleObjects"></a>Particle objects
 
@@ -370,8 +373,8 @@
   if the max particle count was reached, then the first particles are overwritten
 - `sim.particle_water`
   particles are water particles (no weight in the water (i.e. when z&lt;0)). In addition to that, particles can have drag coefficients for the water and the air. Not compatible with sim.particle_ignoresgravity
-- See also the
-- function.
+
+See also the [`sim.addParticleObject`](sim-1/simAddParticleObject.md) function.
 
 ## <a id="verbosity"></a>Verbosity
 
@@ -405,7 +408,8 @@
   Full verbosity
 - `sim.verbosity_default`
   Default verbosity (normally sim.verbosity_loadinfos)
-- See also
+
+See also [`properties`](properties.md)
 
 ## <a id="moduleInfos"></a><a id="pluginInfos"></a>Plugin infos
 
@@ -419,9 +423,8 @@
   Console verbosity. See the various [verbosity levels](#verbosity)
 - `sim.plugininfo_statusbarverbosity`
   Status bar verbosity. See the various [verbosity levels](#verbosity)
-- See also
-- and
-- .
+
+See also [`sim.getPluginInfo`](sim-1/simGetPluginInfo.md) and [`sim.setPluginInfo`](sim-1/simSetPluginInfo.md).
 
 ## <a id="navigationModes"></a>Mouse navigation and selection modes
 
@@ -439,9 +442,8 @@
 - `sim.navigation_shiftselection`
 - `sim.navigation_camerazoomwheel`
 - `sim.navigation_camerarotatemiddlebutton`
-- See also the
-- and
-- functions.
+
+See also the [`sim.getNavigationMode`](sim-1/simGetNavigationMode.md) and [`sim.setNavigationMode`](sim-1/simSetNavigationMode.md) functions.
 
 ## <a id="startupOptions"></a>Bit-coded start-up options
 
@@ -464,8 +466,8 @@
 - `sim.jointmode_kinematic`
 - `sim.jointmode_dependent`
 - `sim.jointmode_dynamic`
-- See also the
-- function.
+
+See also the [`sim.setJointMode`](sim-1/simSetJointMode.md) function.
 
 ## <a id="ctrlModes"></a>Dynamic joint control modes
 
@@ -475,7 +477,8 @@
 - `sim.jointdynctrl_position`
 - `sim.jointdynctrl_spring`
 - `sim.jointdynctrl_callback`
-- See also
+
+See also [`properties`](properties.md)
 
 ## <a id="RMLFunctions"></a><a id="ruckigFunctions"></a>Ruckig Online Trajectory Generator constants
 
@@ -495,9 +498,8 @@
 - `sim.primitiveshape_cone`
 - `sim.primitiveshape_capsule`
 - `sim.primitiveshape_heightfield`
-- See also the
-- and
-- functions.
+
+See also the [`sim.getShapeGeomInfo`](sim-1/simGetShapeGeomInfo.md) and [`sim.createPrimitiveShape`](sim-1/simCreatePrimitiveShape.md) functions.
 
 ## <a id="dummyTypes"></a><a id="dummyLinkTypes"></a>Dummy types
 
@@ -520,8 +522,8 @@
 - `sim.texturemap_cylinder`
 - `sim.texturemap_sphere`
 - `sim.texturemap_cube`
-- See also the
-- function.
+
+See also the [`sim.setShapeTexture`](sim-1/simSetShapeTexture.md) function.
 
 ## <a id="colorComponents"></a>Color components
 
@@ -531,8 +533,8 @@
 - `sim.colorcomponent_emission (only for objects)`
 - `sim.colorcomponent_transparency (only for objects)`
 - `sim.colorcomponent_auxiliary (only for objects)`
-- See also the
-- function.
+
+See also the [`sim.setShapeColor`](sim-1/simSetShapeColor.md) function.
 
 ## <a id="volumeTypes"></a>Proximity sensor volume types
 
@@ -563,15 +565,15 @@
 - sim.buffer_int32,sim.buffer_float,sim.buffer_double,sim.buffer_uint8rgb
 - `sim.buffer_base64 (multiplier and offset are ignored)`
   with sim.buffer_uint8
-- See also the
-- function.
+
+See also the [`sim.transformBuffer`](sim-1/simTransformBuffer.md) function.
 
 ## <a id="imageCombination"></a>Image combination operations
 
 - `sim.imgcomb_vertical: vertical concatenation`
 - `sim.imgcomb_horizontal: horizontal concatenation`
-- See also the
-- function.
+
+See also the [`sim.combineRgbImages`](sim-1/simCombineRgbImages.md) function.
 
 ## <a id="streamTransformations"></a>Graph stream transformations
 
@@ -579,8 +581,8 @@
 - `sim.stream_transf_derivative`
 - `sim.stream_transf_integral`
 - `sim.stream_transf_cumulative`
-- See also the
-- function.
+
+See also the [`sim.setGraphStreamTransformation`](sim-1/simSetGraphStreamTransformation.md) function.
 
 ## <a id="stringTypes"></a>String types
 
@@ -615,7 +617,8 @@
 - `sim.bullet_constraintsolvertype_nncg`
 - `sim.bullet_constraintsolvertype_dantzig`
 - `sim.bullet_constraintsolvertype_projectedgaussseidel`
-- See also
+
+See also [`engine properties`](properties.md)
 
 ## <a id="vortexFrictionModels"></a>Vortex friction models
 
@@ -626,7 +629,8 @@
 - `sim.vortex_bodyfrictionmodel_scaledboxfast`
 - `sim.vortex_bodyfrictionmodel_neutral`
 - `sim.vortex_bodyfrictionmodel_none`
-- See also
+
+See also [`engine properties`](properties.md)
 
 ## <a id="sceneObjectProperties"></a><a id="engineParameters"></a><a id="arrayParameters"></a><a id="stringParameters"></a><a id="sceneObjectSpecialProperties"></a><a id="floatingParameters"></a><a id="uinteger64Parameters"></a><a id="modelProperties"></a><a id="booleanParameters"></a><a id="integerParameters"></a>Various
 
