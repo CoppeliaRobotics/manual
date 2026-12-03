@@ -37,7 +37,7 @@ local eulerAngles = sim.Quaternion:fromypr(yprAngles):toeuler()
 
 ## <a id="quaternion"></a>Quaternions
 
-[Quaternions](https://en.wikipedia.org/wiki/Quaternion) are four values that uniquely describe a rotation, the orientation of a rigid body, or the orientation of a frame. They are superior to Euler angles in several ways (e.g. no gimbal lock), but are more difficult to understand and construct. For that reason they are never used in user interfaces, but preferred when working with orientations in code. In CoppeliaSim, quaternions are expressed as [sim.Quaternion](simEigen/simEigen.md#Quaternion): they hold (Qx,Qy,Qz,Qw), where (Qx,Qy,Qz) is the rotation axis unit vector multiplied by sin(angle/2), and Qw is cos(angle/2), where angle is the rotation angle. See also following operations:
+[Quaternions](https://en.wikipedia.org/wiki/Quaternion) are four values that uniquely describe a rotation, the orientation of a rigid body, or the orientation of a frame. They are superior to Euler angles in several ways (e.g. no gimbal lock), but are more difficult to understand and construct. For that reason they are never used in user interfaces, but preferred when working with orientations in code. In CoppeliaSim, quaternions are expressed as [sim.Quaternion](simEigen/simEigen.md#Quaternion): they hold $\left(Q_x, Q_y, Q_z, Q_w\right)$, where $\left(Q_x, Q_y, Q_z\right)$ is the rotation axis unit vector multiplied by $\sin(angle/2)$, and $Q_w$ is $\cos(angle/2)$, where angle is the rotation angle. See also following operations:
 
 ```lua
 import 'sim-2'
