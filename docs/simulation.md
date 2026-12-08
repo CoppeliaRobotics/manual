@@ -64,18 +64,17 @@ By default, CoppeliaSim executes a simulation by running one simulation step aft
 From within CoppeliaSim, a stepping simulation can easily be implemented via the *sysCall_beforeMainScript* [callback function](callbackFunctions.md). From an external application, there is usually a dedicated function to enable the stepping mode, and then to trigger each individual step. The following illustrates the stepping mode from a Python ZeroMQ remote API client:
 
 ```python
-import time
-from coppeliasim_zmqremoteapi_client import RemoteAPIClient
+import sim
+from sim.zmqremoteapi import ZMQRemoteAPI
 
-client = RemoteAPIClient()
-sim = client.getObject('sim')
+rapi = ZMQRemoteAPI()
+sim.Object._callMethod = rapi.call
 
-sim.setStepping(True)
+sim.self.setStepping(True)
 
-sim.startSimulation()
-while (t := sim.getSimulationTime()) < 3:
-    s = f'Simulation time: {t:.2f} [s]'
-    print(s)
-    sim.step()
-sim.stopSimulation()
+sim.scene.simulation.start()
+while (t := sim.scene.simulation.time) < 3:
+    print(f'Simulation time: {t:.2f} [s]')
+    sim.self.step()
+sim.scene.simulation.stop()
 ```

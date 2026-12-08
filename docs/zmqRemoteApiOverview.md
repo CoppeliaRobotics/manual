@@ -8,6 +8,8 @@ See programming/zmqRemoteApi folder or [its related repository](https://github.c
 
 ## <a id="python"></a>Python client
 
+Note: the Python ZeroMQ remote API-1 is deprecated in favor of the [Python ZeroMQ remoteAPI-2](zmqRemoteApi2Overview.md#python).
+
 Install client package:
 
 ```
