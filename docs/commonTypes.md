@@ -1,243 +1,389 @@
 # Common types
 
-The following types are commonly used in and around CoppeliaSim:
+The following types are commonly used in and around CoppeliaSim, in properties and as methods' arguments and return values:
 
 ## <a id="bool"></a>bool
 
 ```python
-True or False
+x = True
+y = False
+z = not x or y
+
+# checking type:
+print(isinstance(x, bool))  # True
 ```
 
 ```lua
-true or false
+x = true
+y = false
+z = not x or y
+
+-- checking type:
+print(type(x) == 'boolean')  -- true
 ```
 
 ## <a id="int"></a>int
 
 ```python
-e.g. 1
+x = 1
+y = x + 2
+
+# checking type:
+print(isinstance(x, int))  # True
 ```
 
 ```lua
-e.g. 1
+x = 1
+y = x + 2
+
+-- checking type:
+print(type(x) == 'number')  -- true (true also for floats)
+print(math.type(x) == 'integer')  -- true
 ```
 
 ## <a id="float"></a>float
 
 ```python
-e.g. 1.23
+x = 1.23
+
+# checking type:
+print(isinstance(x, float))  # True
 ```
 
 ```lua
-e.g. 1.23
+x = 1.23
+
+-- checking type:
+print(type(x) == 'number')  -- true (true also for ints)
+print(math.type(x) == 'float')  -- true
 ```
 
 ## <a id="string"></a>string
 
 ```python
-a str, e.g. 'hello'
+x = 'hello'
+
+# checking type:
+print(isinstance(x, str))  # True
 ```
 
 ```lua
-e.g. 'hello'
+x = 'hello'
+
+-- checking type:
+print(type(x) == 'string')  -- true
 ```
 
 ## <a id="buffer"></a><a id="bufferArray"></a>buffer
 
 ```python
-a bytes item, e.g. b'hello\0world'
+x = b'hello\0world'
+
+# checking type:
+print(isinstance(x, bytes))  # True
 ```
 
 ```lua
-e.g. tobuffer('hello\0world')
+-- in Lua there is no distinction between text and binary strings; hence the sim.Buffer class:
+x = sim.Buffer('hello\0world')
+
+-- convert to plain 'string':
+s = x:str()
+
+-- checking type:
+print(isinstance(x, sim.Buffer))  -- true
 ```
 
 ## <a id="handle"></a>sim.Object
 
+The properties of type *handle* are represented with an instance of `sim.Object`.
+
+Writing an *int* value to a *handle* property is also supported.
+
 ```python
-e.g. sim.Object(1), or 1
+x = sim.Object(1)
+
+# checking type:
+print(isinstance(x, sim.Object))  # True
 ```
 
 ```lua
-e.g. sim.Object(1), or 1
+x = sim.Object(1)
+
+-- checking type:
+print(isinstance(x, sim.Object))  -- true
 ```
 
 ## <a id="luaObject"></a>Lua object
 
+A Lua object can be any table with a metatable.
+
 ```python
-a Lua object item
+x = someApiFunction()  # e.g. returns a Lua object
+x.someMethod()  # can access properties and call methods
 ```
 
 ```lua
-a Lua object item
+x = someApiFunction()  -- e.g. returns a Lua object
+x:someMethod()
+
+-- checking type:
+
+-- objects are just tables:
+print(type(x) == 'table')  -- true
+
+-- in some cases, isinstance(x, cls) is supported
+print(isinstance(x, sim.Color))  -- true
 ```
 
 ## <a id="function"></a><a id="functionArray"></a>func
 
 ```python
-function or reference to a function
+def someFunc():
+    pass
+
+f = someFunc  # references a function
+
+# checking type:
+print(callable(f))  # True
 ```
 
 ```lua
-function or reference to a function
+f = function() return 0 end
+
+-- checking type:
+print(type(f) == 'function')  -- true
 ```
 
 ## <a id="color"></a><a id="colorArray"></a>color
 
+The properties of type *color* are represented with an instance of `sim.Color`.
+
+Writing an array-like value (in Python: tuple, list or numpy.array; in Lua: an `array` or `table`) of 4 elements to a *color* property is also supported.
+
 ```python
-a tuple of 4 floats, e.g. (255, 255, 255, 128)
+x = sim.Color([1.0, 0.5, 0.0])
+
+# checking type:
+print(isinstance(x, sim.Color))  # True
 ```
 
 ```lua
-e.g. Color('red') or Color('#ffffff80') or {255, 255, 255, 128}
+x = sim.Color{1.0, 0.5, 0.0}
+x = sim.Color('red')
+
+-- checking type:
+print(isinstance(x, sim.Color))  -- true
 ```
 
 ## <a id="enum"></a><a id="enumArray"></a>enum
 
+Enums are *int* values in a specific range, where each value has a different meaning (e.g.: `sim.simulationState`)
+
 ```python
-an int, e.g. 0
+x = sim.simulationState.paused  # 8
 ```
 
 ```lua
-e.g. 0 or sim.app.getEnumInfo('physicsEngine')['bullet']
+x = sim.simulationState.paused  -- 8
 ```
 
 ## <a id="any"></a><a id="anyArray"></a>any
 
-```python
-any type
-```
-
-```lua
-any type
-```
+The type `any` is used in some methods that accept an argument of any type or from multiple types.
 
 ## <a id="map"></a>map
 
+The type `map` is used in some methods that accept a map-like argument.
+
 ```python
-a dict, e.g. {'John': 1, 'Bella': 2}
+# a dict
+x = {'a': 1}
 ```
 
 ```lua
-e.g. {'John' = 1, 'Bella' = sim.Object(2)}
-```
-
-## <a id="vector"></a><a id="vectorArray"></a>vector
-
-```python
-e.g. np.array([[1.0], [2.0]]), dtype=float)
-```
-
-```lua
-e.g. simEigen.Vector({1.0, 2.0}) or {1.0, 2.0}
+-- an associative table:
+x = {a = 1}
 ```
 
 ## <a id="vector3"></a><a id="vector3Array"></a>vector3
 
+A 3D vector, which is the same as a 3x1 matrix.
+
+The properties of type *vector* are represented with an instance of `sim.Matrix` of size 3x1.
+
+Writing a 3-element array (Python: list, tuple or np.array; Lua: array, table) is also supported.
+
 ```python
-e.g. np.array([[1.0], [2.0], [3.0]]), dtype=float)
+x = sim.Vector(3, [10.0, 20.0, 30.0])
+x = sim.Matrix(3, 1, [10.0, 20.0, 30.0])
+x = sim.Matrix([[10.0], [20.0], [30.0]])
+
+# also np.array([[10.0], [20.0], [30.0]]), dtype=float) is sometimes accepted
+
+# checking type:
+print(isinstance(x, sim.Matrix))  # True
+
+# supports all numpy.array operations
+print(x.shape == (3, 1))  # True
 ```
 
 ```lua
-e.g. simEigen.Vector({1.0, 2.0, 3.0}) or {1.0, 2.0, 3.0}
+x = sim.Vector(3, {10.0, 20.0, 30.0})
+x = sim.Matrix(3, 1, {10.0, 20.0, 30.0})
+x = sim.Vector{10.0, 20.0, 30.0}
+x = sim.Matrix{{10.0}, {20.0}, {30.0}}
+
+-- checking type:
+print(isinstance(x, sim.Matrix))     -- true
+print(sim.Matrix:isvector(x, 3))     -- true
+print(sim.Matrix:ismatrix(x))        -- true
+print(sim.Matrix:ismatrix(x, 3, 1))  -- true
 ```
 
 ## <a id="quaternion"></a><a id="quaternionArray"></a>quaternion
 
+A unit quaternion.
+
 ```python
-e.g. np.array([0.0, 0.0, 0.0, 1.0]), dtype=float)
+x = sim.Quaternion([0.0, 0.0, 0.0, 1.0])
+
+# also np.array([0.0, 0.0, 0.0, 1.0]), dtype=float) is sometimes accepted
+
+# checking type:
+print(isinstance(x, sim.Quaternion))  # True
+
+# supports all numpy.array operations
+print(x.shape == (4,))  # True
 ```
 
 ```lua
-e.g. simEigen.Quaternion({0.0, 0.0, 0.0, 1.0}) or {0.0, 0.0, 0.0, 1.0}
+x = sim.Quaternion({0.0, 0.0, 0.0, 1.0})
+
+-- checking type:
+print(isinstance(x, sim.Quaternion))  -- true
 ```
 
 ## <a id="pose"></a><a id="poseArray"></a>pose
 
+A pose is the concatenation of a 3D vector with a quaternion, resulting in a 7D vector.
+
 ```python
-e.g. np.array([0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0]), dtype=float)
+x = sim.Pose([0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0])
+
+# also np.array([0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0]), dtype=float) is sometimes accepted
+
+# checking type:
+print(isinstance(x, sim.Pose))  # True
+
+# supports all numpy.array operations
+print(x.shape == (7,))  # True
 ```
 
 ```lua
-e.g. simEigen.Pose({0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0}) or {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0}
+x = sim.Pose({0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0})
+
+-- checking type:
+print(isinstance(x, sim.Pose))  -- true
 ```
 
 ## <a id="matrix"></a><a id="matrixArray"></a>matrix
 
 ```python
-e.g. np.array([[1.0, 2.0], [3.0, 4.0]]), dtype=float)
+x = sim.Matrix(2, 2, [10.0, 20.0, 30.0, 40.0])
+x = sim.Matrix([[10.0, 20.0], [30.0, 40.0]])
+
+# also np.array([[10.0, 20.0], [30.0, 40.0]]), dtype=float) is sometimes accepted
+
+# checking type:
+print(isinstance(x, sim.Matrix))  # True
+
+# supports all numpy.array operations
+print(x.shape == (2, 2))  # True
 ```
 
 ```lua
-e.g. simEigen(2, 2, {1.0, 2.0, 3.0, 4.0}) or {{1.0, 2.0}, {3.0, 4.0}} or sometimes {1.0, 2.0, 3.0, 4.0}
+x = sim.Matrix(2, 2, {10.0, 20.0, 30.0, 40.0})
+x = sim.Matrix{{10.0, 20.0}, {30.0, 40.0}}
+
+-- checking type:
+print(isinstance(x, sim.Matrix))     -- true
+print(sim.Matrix:ismatrix(x))        -- true
+print(sim.Matrix:ismatrix(x, 2, 2))  -- true
 ```
 
 ## <a id="boolArray"></a>bool[]
 
 ```python
-e.g. np.array([True, False], dtype=bool)
+x = np.array([True, False], dtype=bool)
 ```
 
 ```lua
-e.g. {true, false}
+x = {true, false}
 ```
 
 ## <a id="intArray"></a>int[]
 
 ```python
-e.g. np.array([1, 2], dtype=int)
+x = np.array([1, 2], dtype=int)
 ```
 
 ```lua
-e.g. {1, 2}
+x = {1, 2}
 ```
 
 ## <a id="floatArray"></a>float[]
 
 ```python
-e.g. np.array([1.23, 2.34], dtype=float)
+x = np.array([1.23, 2.34], dtype=float)
 ```
 
 ```lua
-e.g. {1.23, 2.34}
+x = {1.23, 2.34}
 ```
 
 ## <a id="stringArray"></a>string[]
 
 ```python
-e.g. ['hello', 'world']
+x = ['hello', 'world']
 ```
 
 ```lua
-e.g. {'hello', 'world'}
+x = {'hello', 'world'}
 ```
 
 ## <a id="handleArray"></a>sim.Object[]
 
 ```python
-e.g. [sim.Object(1), sim.Object(2)] or [1, 2]
+x = sim.ObjectArray([10, 11, 12])
+
+# checking type:
+print(isinstance(x, sim.ObjectArray))  # True
 ```
 
 ```lua
-e.g. sim.ObjectArray({1, 2}) or {sim.Object(1), sim.Object(2)}
+x = sim.ObjectArray({1, 2})
+
+-- checking type:
+print(isinstance(x, sim.ObjectArray))  -- true
 ```
 
 ## <a id="luaObjectArray"></a>Lua object array
 
 ```python
-a list of Lua object items
+# a list of Lua object items
 ```
 
 ```lua
-table of Lua object items
+-- table of Lua object items
 ```
 
 ## <a id="mapArray"></a>map[]
 
 ```python
-a list of dict items, e.g. [{'John': 1, 'Bella': 2}, {'output': 'hello'}]
+x = [{'John': 1, 'Bella': 2}, {'output': 'hello'}]
 ```
 
 ```lua
-e.g. {{'John' = 1, 'Bella' = sim.Object(2)}, {'output' = 'hello'}}
+x = {{'John' = 1, 'Bella' = sim.Object(2)}, {'output' = 'hello'}}
 ```

@@ -56,11 +56,11 @@ Version history:
   ```lua
   sim = require 'sim-1'
   simEvents = require 'simEvents'
-  
+
   function callback(data)
       print('callback', data)
   end
-  
+
   function sysCall_init()
       dummy = sim.getObject('/dummy')
       probeHandle = simEvents.addProbe('callback', {'and',
@@ -86,7 +86,7 @@ Version history:
 
 - Fixed several bugs. Thanks to Jonatas Teixeira, Juan José Quiroz Omaña, Cheng Zhou, Congjun Ma, *Riften*, Wilbert Pumacay and github user MoonNarga for noticing them or helping to resolve them
 - Upgraded to MuJoCo V3.2.6, delivering a significant 2-10x simulation speed boost with notably faster scene rebuilds. Introduced [`shape.dynamics.mujoco.adhesion`](sim-2/property_shape_dynamics_mujoco_adhesion.md) and [simMujoco.addFlexcomp()](simMujoco/simMujoco.md#addFlexcomp) for *grid*-type *flexcomp* implementation, while deprecating previous *composite* types (*rope*, *cube*, *cylinder*, and *ellipsoid*) due to uncertain future support from MuJoCo. Simulation parameters were refined by switching to the new *implicitfast* integrator as the default. A new demo scene illustrates MuJoCo specific functionality: *scenes/mujoco/demoScene.ttt*
-- [`simGetStackTableInfo`](sim-2/simGetStackTableInfo_cpp.md)(stackHandle, 0) now also returns a value >= 0 when the item at the top of the stack is a string or a [buffer](buffers.md), which might require code adjustments in some cases. In a similar way, [`simGetStackUInt8Table`](sim-2/simGetStackUInt8Table_cpp.md), [`simGetStackInt32Table, simGetStackInt64Table`](sim-2/simGetStackInt64Table_cpp.md), [`simGetStackFloatTable`](sim-2/simGetStackFloatTable_cpp.md), [`simGetStackDoubleTable`](sim-2/simGetStackDoubleTable_cpp.md) and [`simUnfoldStackTable`](sim-2/simUnfoldStackTable_cpp.md) now can also operate on a string or a buffer. It is recommended to always first verify the type of a stack item with [`simGetStackItemType`](sim-2/simGetStackItemType_cpp.md), before using [`simGetStackTableInfo`](sim-2/simGetStackTableInfo_cpp.md) or [`simGetStackStringType`](sim-2/simGetStackStringType_cpp.md)
+- [`simGetStackTableInfo`](sim-2/simGetStackTableInfo_cpp.md)(stackHandle, 0) now also returns a value >= 0 when the item at the top of the stack is a string or a buffer, which might require code adjustments in some cases. In a similar way, [`simGetStackUInt8Table`](sim-2/simGetStackUInt8Table_cpp.md), [`simGetStackInt32Table, simGetStackInt64Table`](sim-2/simGetStackInt64Table_cpp.md), [`simGetStackFloatTable`](sim-2/simGetStackFloatTable_cpp.md), [`simGetStackDoubleTable`](sim-2/simGetStackDoubleTable_cpp.md) and [`simUnfoldStackTable`](sim-2/simUnfoldStackTable_cpp.md) now can also operate on a string or a buffer. It is recommended to always first verify the type of a stack item with [`simGetStackItemType`](sim-2/simGetStackItemType_cpp.md), before using [`simGetStackTableInfo`](sim-2/simGetStackTableInfo_cpp.md) or [`simGetStackStringType`](sim-2/simGetStackStringType_cpp.md)
 - Added a simple example scene: *scenes/spot.ttt*
 - Improved the property explorer add-on [Modules > Developer tools > Property explorer]
 - simStubsGen supports vector3d and quaternion types
@@ -116,7 +116,7 @@ Version history:
 - Fixed several bugs. Thanks to Clélie Demey, Fumio Ozaki, Javier Quintana, Sebastian Serna, Alexis Hou, Pranav A. Bhounsule, Jian Qi, Vishwas Jain, Barca David, Sasha Koryakin, Louis Munier, Fatih Kocyigit, Clément Moulin-Frier, Markus Voelk, Marco Frigerio, Fabio Massimo Proietti, Michael Leslie, Cheng Zhou, Ben Figg, Caio Conti Guidote Ribeiro and Christopher Blum for noticing them or helping to resolve them
 - *Child scripts* have been renamed to *simulation scripts*
 - [Simulation scripts and customization scripts are now scene objects on their own](newScriptObjects.md). This can however lead to [potential compatibility issues](compatibility.md#scriptObjects). Added [`sim.createScript`](sim-1/simCreateScript.md)
-- Introduced *[buffers](buffers.md)* to be able to clearly differentiate binary data. This can however lead to [potential compatibility issues](compatibility.md#buffers)
+- Introduced *[buffers](commonTypes.md)* to be able to clearly differentiate binary data. This can however lead to [potential compatibility issues](compatibility.md#buffers)
 - When a deprecated function is used, a short warning message is output once, for the related script. Verbosity of those messages can be adjusted by setting the [user settings](commandLine.md#settingsFile) parameter *notifyDeprecated* to 0 (no notification), 1 (simple notification, default) or 2 (exhaustive notification)
 - Enhancements have been made to the convex hull, convex decomposition, and mesh decimation features. In addition to the existing HACD and V-HACD algorithms, the new CoACD algorithm is now available as an alternative. These functionalities are now accessible through add-ons and have been relocated to [Menu bar > Modules > Geometry / Mesh]
 - Added [`script.restartOnError`](sim-2/property_script_restartOnError.md), allowing you to e.g. trigger an add-on restart on error

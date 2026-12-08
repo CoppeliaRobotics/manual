@@ -12,7 +12,7 @@ Associated scripts remain operational. It is however recommended to [convert the
 
 Scenes and models containing script objects can be converted back to scenes and models containing only associated scripts, by setting the [user settings](commandLine.md#settingsFile) parameter *scriptConversion* to -1. The related script code is however not touched by this conversion, and manual adjustments will have to be done.
 
-## <a id="buffers"></a>Introduction of [buffers](buffers.md) in CoppeliaSim V4.7
+## <a id="buffers"></a>Introduction of [buffers](commonTypes.md) in CoppeliaSim V4.7
 
 ### Forward compatibility
 
