@@ -212,7 +212,7 @@ x = {a = 1}
 
 A 3D vector, which is the same as a 3x1 matrix.
 
-The properties of type *vector* are represented with an instance of `sim.Matrix` of size 3x1.
+The properties of type *vector3* are represented with an instance of `sim.Matrix` of size 3x1.
 
 Writing a 3-element array (Python: list, tuple or np.array; Lua: array, table) is also supported.
 
