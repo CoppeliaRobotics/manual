@@ -84,11 +84,13 @@ print(isinstance(x, bytes))  # True
 ```
 
 ```lua
--- in Lua there is no distinction between text and binary strings; hence the sim.Buffer class:
+-- Lua does not differentiate between text and binary strings; hence the sim.Buffer class:
 x = sim.Buffer('hello\0world')
 
 -- convert to plain 'string':
 s = x:str()
+
+-- note: sim.Buffer already supports most string operations, e.g. #x, x..x, etc...
 
 -- checking type:
 print(isinstance(x, sim.Buffer))  -- true
