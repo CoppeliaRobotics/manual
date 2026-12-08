@@ -82,7 +82,7 @@ categories = [
     {'cat': 'stack',                    'obj': False,   'txt': 'Stacks',                                            'page': '',                                                 'oldRefs': ['stacks']},
     {'cat': 'IK',                       'obj': False,   'txt': 'IK',                                                'page': 'kinematics.htm',                                   'oldRefs': []},
     {'cat': 'IKObject',                 'obj': False,   'txt': 'IKObject',                                          'page': 'solvingIkAndFk.htm',                               'oldRefs': []},
-    {'cat': 'IKJoint',                  'obj': False,   'txt': 'IKjoint',                                           'page': 'solvingIkAndFk.htm',                               'oldRefs': []},
+    {'cat': 'IKJoint',                  'obj': False,   'txt': 'IKJoint',                                           'page': 'solvingIkAndFk.htm',                               'oldRefs': []},
     {'cat': 'IKGroup',                  'obj': False,   'txt': 'IKGroup',                                           'page': 'solvingIkAndFk.htm',                               'oldRefs': []},
     {'cat': 'IKElement',                'obj': False,   'txt': 'IKElement',                                         'page': 'solvingIkAndFk.htm',                               'oldRefs': []},
     {'cat': 'other',                    'obj': False,   'txt': 'Other',                                             'page': '',                                                 'oldRefs': []},

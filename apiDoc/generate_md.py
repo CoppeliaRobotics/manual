@@ -103,7 +103,7 @@ categories = {
     'stack': 'Stacks',
     'IK': 'IK',
     'IKObject': 'IKObject',
-    'IKJoint': 'IKjoint',
+    'IKJoint': 'IKJoint',
     'IKGroup': 'IKGroup',
     'IKElement': 'IKElement',
     'other': 'Other',

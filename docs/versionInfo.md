@@ -16,7 +16,7 @@ W identifies a revision number (mainly for bug fixes)
 
 Version history:
 
-## <a id="coppeliaSim4.11.0"></a>CoppeliaSim V4.11.0 (&lt;MONTH> &lt;DAY>th &lt;YEAR>)
+## <a id="coppeliaSim4.11.0"></a>CoppeliaSim V4.11.0 (December 11th 2026)
 
 ![](images/sim2.png)
 
@@ -52,14 +52,15 @@ Version history:
 - Added the sysCall_afterLoad [callback function](callbackFunctions.md) (called after a scene was loaded)
 - Added a [plugin for MIDI I/O](simMIDI/simMIDI.md)
 - Added a [plugin for events filtering](simEvents/simEvents.md) that can be used to setup advanced filtering, e.g.:
+
   ```lua
   sim = require 'sim-1'
   simEvents = require 'simEvents'
-
+  
   function callback(data)
       print('callback', data)
   end
-
+  
   function sysCall_init()
       dummy = sim.getObject('/dummy')
       probeHandle = simEvents.addProbe('callback', {'and',
