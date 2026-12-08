@@ -219,6 +219,7 @@ Writing a 3-element array (Python: list, tuple or np.array; Lua: array, table) i
 ```python
 x = sim.Vector(3, [10.0, 20.0, 30.0])
 x = sim.Matrix(3, 1, [10.0, 20.0, 30.0])
+x = sim.Vector([10.0, 20.0, 30.0])
 x = sim.Matrix([[10.0], [20.0], [30.0]])
 
 # also np.array([[10.0], [20.0], [30.0]]), dtype=float) is sometimes accepted
