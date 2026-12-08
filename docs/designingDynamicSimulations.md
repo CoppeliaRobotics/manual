@@ -30,7 +30,7 @@ Respondable shapes influence each other during dynamic collision (i.e. they prod
 
 Two respondable shapes always produce a collision reaction, unless their respective collision masks don't overlap. Static/non-static, respondable/non-respondable shape properties, as well as collision masks can be set in the [shape dynamics dialog](shapeDynamicsProperties.md). See also [`shape.dynamics.respondable`](sim-2/property_shape_dynamics_respondable.md) and [`shape.dynamics.respondableMask`](sim-2/property_shape_dynamics_respondableMask.md).
 
-Note: in MuJoCo, static shapes (*mocap* bodies) do not transmit friction forces. For that reason, static shapes in MuJoCo will always be represented as a *mocap* body linked to a non-static free body via a *weld* constraint (unless [`shape.dynamics.kinematic`](sim-2/property_shape_dynamics_kinematic.md) is set to false).
+Note: in MuJoCo, static shapes (*mocap* bodies) do not transmit friction forces. For that reason, static shapes in MuJoCo will always be represented as a *mocap* body linked to a non-static free body via a *weld* constraint (unless [`shape.dynamics.mujoco.movingStaticHasFriction`](sim-2/property_shape_dynamics_mujoco_movingStaticHasFriction.md) is set to true).
 
 ## <a id="dynamicallyEnabled"></a><a id="constraints"></a>Simple constraints between shapes
 

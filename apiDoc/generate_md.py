@@ -43,71 +43,73 @@ from bs4 import BeautifulSoup, NavigableString, Tag
 
 # Human-readable names of the API categories (also used by generate.py).
 # Maintained here rather than derived from the XML, which only stores the ids.
+# The 'page' value is the category's Markdown page in docs/ (the HTML generator
+# uses the same table with .htm targets; this one links to the Markdown pages).
 categories = {
-    'c_main': 'Main',
-    'c_property': 'Properties',
-    'c_stack': 'Stack',
-    'c_aux': 'Auxiliary functions',
-    'object': 'object',
-    'app': 'app',
-    'scene': 'scene',
-    'collection': 'collection',
-    'customObject': 'customObject',
-    'script': 'script',
-    'mesh': 'mesh',
-    'textureData': 'textureData',
-    'sceneObject': 'sceneObject',
-    'shape': 'shape',
-    'joint': 'joint',
-    'dummy': 'dummy',
-    'marker': 'marker',
-    'scriptObject': 'scriptObject',
-    'camera': 'camera',
-    'light': 'light',
-    'graph': 'graph',
-    'proximitySensor': 'proximitySensor',
-    'visionSensor': 'visionSensor',
-    'forceSensor': 'forceSensor',
-    'pointCloud': 'pointCloud',
-    'ocTree': 'ocTree',
-    'customSceneObject': 'customSceneObject',
-    'Path': 'Path',
-    'file': 'File operations',
-    'main': 'General functionality handling',
-    'dynamics': 'Dynamics',
-    'property': 'Properties',
-    'collision': 'Collision detection',
-    'distance': 'Distance calculation',
-    'rendering': 'Rendering',
-    'customization': 'Customization',
-    'model': 'Models',
-    'selection': 'Selection',
-    'creation': 'Object creation',
-    'scriptRelated': 'Script related',
-    'simulation': 'Simulation',
-    'thread': 'Threads',
-    'blocking': 'Blocking methods',
-    'transformation': 'Coordinates and transformations',
-    'hierarchy': 'Scene hierarchy',
-    'messaging': 'Messaging',
-    'console': 'console',
-    'textEditor': 'textEditor',
-    'importExport': 'Import/export',
-    'Motion': 'Motion functionality',
-    'MoveToConfig': 'MoveToConfig',
-    'MoveToPose': 'MoveToPose',
-    'TimeOptimalTrajectory': 'TimeOptimalTrajectory',
-    'RuckigPosition': 'RuckigPosition',
-    'RuckigVelocity': 'RuckigVelocity',
-    'packing': 'Packing/unpacking',
-    'stack': 'Stacks',
-    'IK': 'IK',
-    'IKObject': 'IKObject',
-    'IKJoint': 'IKJoint',
-    'IKGroup': 'IKGroup',
-    'IKElement': 'IKElement',
-    'other': 'Other',
-    'drawingObject': 'drawingObject (deprecated, see marker instead)',
+    'c_main': {'txt': 'Main', 'page': '', 'obj': False, 'oldRefs': []},
+    'c_property': {'txt': 'Properties', 'page': 'properties.md', 'obj': False, 'oldRefs': []},
+    'c_stack': {'txt': 'Stack', 'page': '', 'obj': False, 'oldRefs': []},
+    'c_aux': {'txt': 'Auxiliary functions', 'page': '', 'obj': False, 'oldRefs': []},
+    'object': {'txt': 'object', 'page': '', 'obj': True, 'oldRefs': []},
+    'app': {'txt': 'app', 'page': '', 'obj': True, 'oldRefs': []},
+    'scene': {'txt': 'scene', 'page': 'scenes.md', 'obj': True, 'oldRefs': []},
+    'collection': {'txt': 'collection', 'page': 'collections.md', 'obj': True, 'oldRefs': ['collections']},
+    'customObject': {'txt': 'customObject', 'page': 'customObjects.md', 'obj': True, 'oldRefs': []},
+    'script': {'txt': 'script', 'page': 'scripts.md', 'obj': True, 'oldRefs': []},
+    'mesh': {'txt': 'mesh', 'page': 'geometryDialog.md', 'obj': True, 'oldRefs': []},
+    'textureData': {'txt': 'textureData', 'page': 'textureDialog.md', 'obj': False, 'oldRefs': ['textures']},
+    'sceneObject': {'txt': 'sceneObject', 'page': 'objects.md', 'obj': True, 'oldRefs': ['sceneObjectFunctionality']},
+    'shape': {'txt': 'shape', 'page': 'shapes.md', 'obj': True, 'oldRefs': ['shapeObject']},
+    'joint': {'txt': 'joint', 'page': 'joints.md', 'obj': True, 'oldRefs': ['jointObject']},
+    'dummy': {'txt': 'dummy', 'page': 'dummies.md', 'obj': True, 'oldRefs': ['dummyObject']},
+    'marker': {'txt': 'marker', 'page': 'markers.md', 'obj': True, 'oldRefs': []},
+    'scriptObject': {'txt': 'scriptObject', 'page': 'scriptObjects.md', 'obj': True, 'oldRefs': ['scriptObject']},
+    'camera': {'txt': 'camera', 'page': 'cameras.md', 'obj': True, 'oldRefs': ['cameraObject']},
+    'light': {'txt': 'light', 'page': 'lights.md', 'obj': True, 'oldRefs': ['lightObject']},
+    'graph': {'txt': 'graph', 'page': 'graphs.md', 'obj': True, 'oldRefs': ['graphs']},
+    'proximitySensor': {'txt': 'proximitySensor', 'page': 'proximitySensors.md', 'obj': True, 'oldRefs': []},
+    'visionSensor': {'txt': 'visionSensor', 'page': 'visionSensors.md', 'obj': True, 'oldRefs': []},
+    'forceSensor': {'txt': 'forceSensor', 'page': 'forceSensors.md', 'obj': True, 'oldRefs': []},
+    'pointCloud': {'txt': 'pointCloud', 'page': 'pointClouds.md', 'obj': True, 'oldRefs': []},
+    'ocTree': {'txt': 'ocTree', 'page': 'octrees.md', 'obj': True, 'oldRefs': ['octree']},
+    'customSceneObject': {'txt': 'customSceneObject', 'page': 'customSceneObjects.md', 'obj': True, 'oldRefs': []},
+    'Path': {'txt': 'Path', 'page': 'paths.md', 'obj': False, 'oldRefs': ['paths']},
+    'file': {'txt': 'File operations', 'page': '', 'obj': False, 'oldRefs': ['fileOperations']},
+    'main': {'txt': 'General functionality handling', 'page': '', 'obj': False, 'oldRefs': ['mainFunctionalityHandling']},
+    'dynamics': {'txt': 'Dynamics', 'page': 'dynamicsModule.md', 'obj': False, 'oldRefs': ['dynamicsFunctionality']},
+    'property': {'txt': 'Properties', 'page': 'properties.md', 'obj': False, 'oldRefs': ['properties', 'scriptParameters']},
+    'collision': {'txt': 'Collision detection', 'page': 'collisionDetection.md', 'obj': False, 'oldRefs': ['collisionDetection']},
+    'distance': {'txt': 'Distance calculation', 'page': 'distanceCalculation.md', 'obj': False, 'oldRefs': ['distanceCalculation']},
+    'rendering': {'txt': 'Rendering', 'page': 'dataVisualizationAndOutput.md', 'obj': False, 'oldRefs': []},
+    'customization': {'txt': 'Customization', 'page': '', 'obj': False, 'oldRefs': ['customizingLuaFunctions', 'customScriptFunctions']},
+    'model': {'txt': 'Models', 'page': 'models.md', 'obj': False, 'oldRefs': ['modelFunctionality']},
+    'selection': {'txt': 'Selection', 'page': '', 'obj': False, 'oldRefs': ['sceneObjectSelectionFunctionality']},
+    'creation': {'txt': 'Object creation', 'page': '', 'obj': False, 'oldRefs': ['sceneObjectCreationFunctionality']},
+    'scriptRelated': {'txt': 'Script related', 'page': 'scripts.md', 'obj': False, 'oldRefs': []},
+    'simulation': {'txt': 'Simulation', 'page': 'simulation.md', 'obj': False, 'oldRefs': ['SimulationFunctionality']},
+    'thread': {'txt': 'Threads', 'page': 'threadedAndNonThreadedCode.md', 'obj': False, 'oldRefs': ['threads', 'threadRelatedFunctionality']},
+    'blocking': {'txt': 'Blocking methods', 'page': '', 'obj': False, 'oldRefs': ['blockingFunctions']},
+    'transformation': {'txt': 'Coordinates and transformations', 'page': 'positionOrientationTransformation.md', 'obj': False, 'oldRefs': ['pose', 'transformations', 'coordinatesAndTransformations']},
+    'hierarchy': {'txt': 'Scene hierarchy', 'page': '', 'obj': False, 'oldRefs': []},
+    'messaging': {'txt': 'Messaging', 'page': 'meansOfCommunication.md', 'obj': False, 'oldRefs': []},
+    'console': {'txt': 'console', 'page': 'dataVisualizationAndOutput.md#auxConsoles', 'obj': False, 'oldRefs': ['auxiliaryConsoles', 'auxiliaryConsoleFunctions']},
+    'textEditor': {'txt': 'textEditor', 'page': 'dataVisualizationAndOutput.md#textEditors', 'obj': False, 'oldRefs': ['textEditors']},
+    'importExport': {'txt': 'Import/export', 'page': 'importExport.md', 'obj': False, 'oldRefs': ['importExportFunctions']},
+    'Motion': {'txt': 'Motion functionality', 'page': '', 'obj': False, 'oldRefs': ['rml', 'ruckig']},
+    'MoveToConfig': {'txt': 'MoveToConfig', 'page': '', 'obj': False, 'oldRefs': ['rml', 'ruckig']},
+    'MoveToPose': {'txt': 'MoveToPose', 'page': '', 'obj': False, 'oldRefs': ['rml', 'ruckig']},
+    'TimeOptimalTrajectory': {'txt': 'TimeOptimalTrajectory', 'page': '', 'obj': False, 'oldRefs': ['rml', 'ruckig']},
+    'RuckigPosition': {'txt': 'RuckigPosition', 'page': '', 'obj': False, 'oldRefs': ['rml', 'ruckig']},
+    'RuckigVelocity': {'txt': 'RuckigVelocity', 'page': '', 'obj': False, 'oldRefs': ['rml', 'ruckig']},
+    'packing': {'txt': 'Packing/unpacking', 'page': '', 'obj': False, 'oldRefs': []},
+    'stack': {'txt': 'Stacks', 'page': '', 'obj': False, 'oldRefs': ['stacks']},
+    'IK': {'txt': 'IK', 'page': 'kinematics.md', 'obj': False, 'oldRefs': []},
+    'IKObject': {'txt': 'IKObject', 'page': 'solvingIkAndFk.md', 'obj': False, 'oldRefs': []},
+    'IKJoint': {'txt': 'IKJoint', 'page': 'solvingIkAndFk.md', 'obj': False, 'oldRefs': []},
+    'IKGroup': {'txt': 'IKGroup', 'page': 'solvingIkAndFk.md', 'obj': False, 'oldRefs': []},
+    'IKElement': {'txt': 'IKElement', 'page': 'solvingIkAndFk.md', 'obj': False, 'oldRefs': []},
+    'other': {'txt': 'Other', 'page': '', 'obj': False, 'oldRefs': []},
+    'drawingObject': {'txt': 'drawingObject (deprecated, see marker instead)', 'page': '', 'obj': False, 'oldRefs': []},
 }
 
 # Anchors in docs/commonTypes.md, keyed by generic API type.
@@ -886,10 +888,10 @@ class PageBuilder:
                     f"(page: '{item.get('name')}')")
             if itemKind == 'function':
                 anchor = 'functions_' + cat
-                label = categories[cat] + ' (functions)'
+                label = categories[cat]['txt'] + ' (functions)'
             else:
                 anchor = 'methodsAndProperties_' + cat
-                label = categories[cat] + ' (methods & properties)'
+                label = categories[cat]['txt'] + ' (methods & properties)'
             links.append(f'- [{label}](../apiFunctions.md#{anchor})')
 
         uniqueLinks = []
@@ -969,6 +971,168 @@ class PageBuilder:
 
 
 # ---------------------------------------------------------------------------
+# "Regular API reference" index page (docs/apiFunctions.md)
+# ---------------------------------------------------------------------------
+
+# Prefix of the pages generated next to the index in docs/sim-2/.
+PAGES_PREFIX = 'sim-2/'
+
+
+def itemDisplayName(kind, name, objName):
+    """Name of a method/property as shown in the index: colon for methods.
+
+    Mirrors generate.py: methods become "object:getPose", properties
+    "sceneObject.visible"; nested names keep their dots ("object.metaInfo.isClass").
+    """
+    if not objName:
+        return name
+    name = name.replace(':', '.')
+    if kind == 'property':
+        return objName + '.' + name
+    dot = name.rfind('.')
+    if dot != -1:
+        return objName + '.' + name[:dot] + ':' + name[dot + 1:]
+    return objName + ':' + name
+
+
+def categoryGroups(items):
+    """Bucket the API items per category, keeping the order of `categories`."""
+    groups = {cat: {'method': [], 'property': [], 'function': []} for cat in categories}
+    for filename, kind, item, objName in items:
+        name = (item.get('name') or '').strip()
+        cats = parseCategories(item.find('categories'))
+        if kind != 'function' and objName:
+            # A method or property always belongs to its class category.
+            cats = [cat for cat in cats if cat != objName]
+            cats.insert(0, objName)
+        # As in generate.py: properties are summarised by their <label>, the
+        # other items by their <short-description>.
+        shortTag = 'label' if kind == 'property' else 'short-description'
+        entry = {
+            'fullName': itemDisplayName(kind, name, objName),
+            'page': filename[:-4] + '.md',
+            'short': (getTxt(item, shortTag) or '').strip(),
+        }
+        for cat in cats:
+            if cat not in categories:
+                raise SystemExit(
+                    f"Category '{cat}' not found for '{name}' (file: {filename})")
+            groups[cat][kind].append(entry)
+    return groups
+
+
+def sortForCategory(entries, cat):
+    """Sort as generate.py does: members of the category's own class first."""
+    ordered = sorted(entries, key=lambda entry: entry['fullName'])
+    if not categories[cat]['obj']:
+        return ordered
+    prefix = cat.lower() + ':'
+    own = [e for e in ordered if e['fullName'].lower().startswith(prefix)]
+    other = [e for e in ordered if not e['fullName'].lower().startswith(prefix)]
+    return own + other
+
+
+def uniqueAnchor(base, used):
+    """Disambiguate repeated legacy anchors, as generate.py's lists are merged.
+
+    The first "rml" anchor stays "rml", the following ones become "rml-2", ...;
+    category anchors are emitted verbatim (they are unique by construction).
+    """
+    count = used.get(base, 0) + 1
+    used[base] = count
+    return base if count == 1 else f'{base}-{count}'
+
+
+def categoryTitle(cat, docsDir):
+    """Category title, linked to its manual page when a Markdown page exists."""
+    info = categories[cat]
+    title = info['txt']
+    page = info['page']
+    if not page:
+        return title
+    stem, _, fragment = page.partition('#')
+    if docsDir is not None and not (Path(docsDir) / stem).is_file():
+        return title  # page does not exist in the Markdown manual: no link
+    return f'[{title}]({stem}' + (f'#{fragment})' if fragment else ')')
+
+
+def indexBullet(entry, withShort):
+    line = f"- [`{entry['fullName']}`]({PAGES_PREFIX}{entry['page']})"
+    if withShort and entry['short']:
+        line += f" — {entry['short']}"
+    return line
+
+
+def buildApiFunctionsMarkdown(items, docsDir):
+    """Return the Markdown of the "Regular API reference" page (apiFunctions.md).
+
+    Reproduces templates/apiList.htm as filled in by generate.py: a table of
+    contents, one section per method/property category, then one per C-function
+    category, each entry linking to its page in docs/sim-2/.
+    """
+    groups = categoryGroups(items)
+    methodCats = [cat for cat in categories
+                  if groups[cat]['method'] or groups[cat]['property']]
+    functionCats = [cat for cat in categories if groups[cat]['function']]
+
+    callMethodPage = PAGES_PREFIX + fmpToFilename('simCallMethod', 'function', '')[:-4] + '.md'
+
+    methodToc = '\n'.join(f'- [{categories[cat]["txt"]}](#methodsAndProperties_{cat})'
+                          for cat in methodCats)
+    # generate.py only lists the "c_*" categories in this table of contents
+    # (apiList.htm's __functionLinks__), so the other ones are not linked here.
+    functionToc = '\n'.join(f'- [{categories[cat]["txt"]}](#functions_{cat})'
+                            for cat in functionCats if 'c_' in cat)
+
+    usedMethodAnchors = {}
+    methodSections = []
+    for cat in methodCats:
+        anchors = f'<a id="methodsAndProperties_{cat}"></a>'
+        for ref in categories[cat]['oldRefs']:
+            anchor = uniqueAnchor('methodsAndProperties_' + ref, usedMethodAnchors)
+            anchors += f'<a id="{anchor}"></a>'
+        lines = [f'## {anchors}{categoryTitle(cat, docsDir)} (methods & properties)', '']
+        lines += [indexBullet(e, True) for e in sortForCategory(groups[cat]['method'], cat)]
+        lines += [indexBullet(e, True) for e in sortForCategory(groups[cat]['property'], cat)]
+        methodSections.append('\n'.join(lines))
+
+    usedFunctionAnchors = {}
+    functionSections = []
+    for cat in functionCats:
+        anchors = f'<a id="functions_{cat}"></a>'
+        for ref in categories[cat]['oldRefs']:
+            anchor = uniqueAnchor(ref, usedFunctionAnchors)
+            anchors += f'<a id="{anchor}"></a>'
+        entries = sorted(groups[cat]['function'], key=lambda e: e['fullName'])
+        lines = [f'## {anchors}{categoryTitle(cat, docsDir)} (C-functions)', '']
+        lines += [indexBullet(e, False) for e in entries]
+        functionSections.append('\n'.join(lines))
+
+    blocks = [
+        '# Regular API reference ([sim-2](apisOverview.md))',
+        'This page lists all methods, properties and functions related to the regular API.  \n'
+        'Unless explicitly stated otherwise, all values passed to or returned from the '
+        'regular API use SI units: meters, kilograms, seconds, and **radians**, or '
+        'combinations thereof:',
+        '- [Methods and properties](#methodsAndProperties)\n'
+        '- [Functions (C/C++)](#functions)',
+        '---',
+        '<a id="methodsAndProperties"></a>Methods and properties are organized into the '
+        'following categories:\n\n' + methodToc,
+        '---',
+        '<a id="functions"></a>C-functions are organized into the following categories:\n\n'
+        + functionToc,
+        'Keep in mind that **all** methods can also be called from C/C++ via the '
+        f'[`simCallMethod`]({callMethodPage}) function.',
+        '---',
+        '\n\n'.join(methodSections),
+        '---',
+        '\n\n'.join(functionSections),
+    ]
+    return '\n\n'.join(blocks) + '\n'
+
+
+# ---------------------------------------------------------------------------
 # Main
 # ---------------------------------------------------------------------------
 
@@ -984,6 +1148,9 @@ def parseArgs():
     parser.add_argument('--docs-dir', default=None,
                         help='the Markdown manual directory (used to rewrite links to '
                              'manual pages; optional)')
+    parser.add_argument('--index-output', default=None,
+                        help='also write the "Regular API reference" index page '
+                             '(docs/apiFunctions.md) to this path')
     parser.add_argument('--verbose', action='store_true', help='print each generated page')
     return parser.parse_args()
 
@@ -1045,6 +1212,13 @@ def main():
     for filename, kind, item, objName in items:
         name = (item.get('name') or '').strip().replace('.', '_').replace(':', '_')
         itemIndex[(kind, name, objName)] = filename[:-4] + '.md'
+
+    # The index page links to the pages above; write it from the same data.
+    if args.index_output:
+        indexPath = Path(args.index_output)
+        indexPath.parent.mkdir(parents=True, exist_ok=True)
+        indexPath.write_text(buildApiFunctionsMarkdown(items, docsDir), encoding='utf-8')
+        print(f'Generated the API reference index page in {indexPath}')
 
     # Start from a clean directory so that pages of removed XML items do not
     # survive. Only a directory that holds Markdown pages is cleaned.

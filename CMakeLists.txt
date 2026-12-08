@@ -29,7 +29,8 @@ add_custom_target(genRegularApi ALL
     BYPRODUCTS ${CMAKE_CURRENT_BINARY_DIR}/generated/en
 )
 
-# Markdown counterparts of the sim-2 HTML pages (installed in docs/sim-2):
+# Markdown counterparts of the sim-2 HTML pages (installed in docs/sim-2), plus
+# the "Regular API reference" index page that links to them (docs/apiFunctions.md):
 add_custom_target(genRegularApiMd ALL
     COMMAND ${CMAKE_COMMAND} -E make_directory ${CMAKE_CURRENT_BINARY_DIR}/generated/docs/sim-2
     COMMAND ${Python3_EXECUTABLE}
@@ -38,10 +39,14 @@ add_custom_target(genRegularApiMd ALL
         --functions-xml=${COPPELIASIM_INCLUDE_DIR}/sim/functions.xml
         --docs-dir=${CMAKE_CURRENT_SOURCE_DIR}/docs
         --output-dir=${CMAKE_CURRENT_BINARY_DIR}/generated/docs/sim-2
-    BYPRODUCTS ${CMAKE_CURRENT_BINARY_DIR}/generated/docs/sim-2
+        --index-output=${CMAKE_CURRENT_BINARY_DIR}/generated/docs/apiFunctions.md
+    BYPRODUCTS
+        ${CMAKE_CURRENT_BINARY_DIR}/generated/docs/sim-2
+        ${CMAKE_CURRENT_BINARY_DIR}/generated/docs/apiFunctions.md
 )
 
 coppeliasim_add_manual(license.txt SUBDIR .)
 coppeliasim_add_manual_directory(docs)
 coppeliasim_add_manual_directory(index)
 coppeliasim_add_manual_directory(${CMAKE_CURRENT_BINARY_DIR}/generated/docs/sim-2 SUBDIR docs)
+coppeliasim_add_manual(${CMAKE_CURRENT_BINARY_DIR}/generated/docs/apiFunctions.md SUBDIR docs)
