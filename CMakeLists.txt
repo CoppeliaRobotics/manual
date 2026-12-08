@@ -18,35 +18,32 @@ if(NOT EXISTS "${COPPELIASIM_EXECUTABLE_TEMP}")
     message(FATAL_ERROR "Please pass -DCOPPELIASIM_EXECUTABLE_TEMP=... pointing to a valid coppeliaSim executable.")
 endif()
 
-add_custom_target(genRegularApi ALL
-    COMMAND ${CMAKE_COMMAND} -E make_directory ${CMAKE_CURRENT_BINARY_DIR}/generated
-    COMMAND ${Python3_EXECUTABLE}
-        ${CMAKE_CURRENT_SOURCE_DIR}/apiDoc/generate.py
-        --objects-xml=${COPPELIASIM_INCLUDE_DIR}/sim/objects.xml
-        --enums-xml=${COPPELIASIM_INCLUDE_DIR}/sim/enums.xml
-        --functions-xml=${COPPELIASIM_INCLUDE_DIR}/sim/functions.xml
-        --output-dir=${CMAKE_CURRENT_BINARY_DIR}/generated
-    BYPRODUCTS ${CMAKE_CURRENT_BINARY_DIR}/generated/en
-)
-
 # Markdown counterparts of the sim-2 HTML pages (installed in docs/sim-2), plus
-# the "Regular API reference" index page that links to them (docs/apiFunctions.md):
-add_custom_target(genRegularApiMd ALL
-    COMMAND ${CMAKE_COMMAND} -E make_directory ${CMAKE_CURRENT_BINARY_DIR}/generated/docs/sim-2
+# the "Regular API reference" index page that links to them (docs/apiFunctions.md).
+# The index is the declared output of the command (not a byproduct) so that
+# install-time helper targets can build it as well.
+set(MANUAL_SIM2_MD_DIR ${CMAKE_CURRENT_BINARY_DIR}/generated/docs/sim-2)
+set(MANUAL_API_INDEX_MD ${CMAKE_CURRENT_BINARY_DIR}/generated/docs/apiFunctions.md)
+
+add_custom_command(
+    OUTPUT ${MANUAL_API_INDEX_MD}
+    BYPRODUCTS ${MANUAL_SIM2_MD_DIR}
+    COMMAND ${CMAKE_COMMAND} -E make_directory ${MANUAL_SIM2_MD_DIR}
     COMMAND ${Python3_EXECUTABLE}
-        ${CMAKE_CURRENT_SOURCE_DIR}/apiDoc/generate_md.py
+        ${CMAKE_CURRENT_SOURCE_DIR}/scripts/generate_md.py
         --objects-xml=${COPPELIASIM_INCLUDE_DIR}/sim/objects.xml
         --functions-xml=${COPPELIASIM_INCLUDE_DIR}/sim/functions.xml
         --docs-dir=${CMAKE_CURRENT_SOURCE_DIR}/docs
-        --output-dir=${CMAKE_CURRENT_BINARY_DIR}/generated/docs/sim-2
-        --index-output=${CMAKE_CURRENT_BINARY_DIR}/generated/docs/apiFunctions.md
-    BYPRODUCTS
-        ${CMAKE_CURRENT_BINARY_DIR}/generated/docs/sim-2
-        ${CMAKE_CURRENT_BINARY_DIR}/generated/docs/apiFunctions.md
+        --output-dir=${MANUAL_SIM2_MD_DIR}
+        --index-output=${MANUAL_API_INDEX_MD}
+    COMMENT "Generating the Markdown API reference"
+    VERBATIM
 )
+
+add_custom_target(genRegularApiMd ALL DEPENDS ${MANUAL_API_INDEX_MD})
 
 coppeliasim_add_manual(license.txt SUBDIR .)
 coppeliasim_add_manual_directory(docs)
 coppeliasim_add_manual_directory(index)
-coppeliasim_add_manual_directory(${CMAKE_CURRENT_BINARY_DIR}/generated/docs/sim-2 SUBDIR docs)
-coppeliasim_add_manual(${CMAKE_CURRENT_BINARY_DIR}/generated/docs/apiFunctions.md SUBDIR docs)
+coppeliasim_add_manual_directory(${MANUAL_SIM2_MD_DIR} SUBDIR docs)
+coppeliasim_add_manual(${MANUAL_API_INDEX_MD} SUBDIR docs)
