@@ -4,6 +4,8 @@ The following types are commonly used in and around CoppeliaSim, in properties a
 
 ## <a id="bool"></a>bool
 
+A boolean value.
+
 ```python
 x = True
 y = False
@@ -24,6 +26,8 @@ print(type(x) == 'boolean')  -- true
 
 ## <a id="int"></a>int
 
+An integer number.
+
 ```python
 x = 1
 y = x + 2
@@ -43,6 +47,8 @@ print(math.type(x) == 'integer')  -- true
 
 ## <a id="float"></a>float
 
+A real number.
+
 ```python
 x = 1.23
 
@@ -60,6 +66,8 @@ print(math.type(x) == 'float')  -- true
 
 ## <a id="string"></a>string
 
+A sequence of text characters.
+
 ```python
 x = 'hello'
 
@@ -75,6 +83,8 @@ print(type(x) == 'string')  -- true
 ```
 
 ## <a id="buffer"></a><a id="bufferArray"></a>buffer
+
+A sequence of bytes.
 
 ```python
 x = b'hello\0world'
@@ -96,11 +106,11 @@ s = x:str()
 print(isinstance(x, sim.Buffer))  -- true
 ```
 
-## <a id="handle"></a>sim.Object
+## <a id="handle"></a>handle
 
-The properties of type *handle* are represented with an instance of `sim.Object`.
+An object handle, represented as `sim.Object`.
 
-Writing an *int* value to a *handle* property is also supported.
+Writing an `int` value to a `handle` property is also supported.
 
 ```python
 x = sim.Object(1)
@@ -118,11 +128,11 @@ print(isinstance(x, sim.Object))  -- true
 
 ## <a id="luaObject"></a>Lua object
 
-A Lua object can be any table with a metatable.
+A Lua object (in Lua: any table with a metatable; in Python: a proxy object to operate on an object living in the Lua interpreter).
 
 ```python
-x = someApiFunction()  # e.g. returns a Lua object
-x.someMethod()  # can access properties and call methods
+x = someApiFunction()  # e.g. returns a Lua object (proxy)
+x.someMethod()  # can access properties and call methods (run in Lua interpreter)
 ```
 
 ```lua
@@ -159,9 +169,9 @@ print(type(f) == 'function')  -- true
 
 ## <a id="color"></a><a id="colorArray"></a>color
 
-The properties of type *color* are represented with an instance of `sim.Color`.
+A color is a list of 3 float values in 0..1 range, representing the RGB channel values. It is represented by the `sim.Color` class.
 
-Writing an array-like value (in Python: tuple, list or numpy.array; in Lua: an `array` or `table`) of 4 elements to a *color* property is also supported.
+Writing an array-like value (in Python: tuple, list or numpy.array; in Lua: an `array` or `table`) of 3 elements to a *color* property is also supported.
 
 ```python
 x = sim.Color([1.0, 0.5, 0.0])
@@ -180,7 +190,7 @@ print(isinstance(x, sim.Color))  -- true
 
 ## <a id="enum"></a><a id="enumArray"></a>enum
 
-Enums are *int* values in a specific range, where each value has a different meaning (e.g.: `sim.simulationState`)
+Enums are `int` values in a specific range, where each value has a different meaning (e.g.: `sim.simulationState`)
 
 ```python
 x = sim.simulationState.paused  # 8
@@ -201,18 +211,26 @@ The type `map` is used in some methods that accept a map-like argument.
 ```python
 # a dict
 x = {'a': 1}
+
+# checking type:
+print(isinstance(x, dict))  # True
 ```
 
 ```lua
 -- an associative table:
 x = {a = 1}
+
+-- checking type:
+print(type(x) == 'table')  -- true
 ```
 
 ## <a id="vector3"></a><a id="vector3Array"></a>vector3
 
 A 3D vector, which is the same as a 3x1 matrix.
 
-The properties of type *vector3* are represented with an instance of `sim.Matrix` of size 3x1.
+It is represented by the `sim.Matrix` class, with a size of 3x1 (3 rows, 1 column).
+
+In Python, `sim.Matrix` is a subclass of `numpy.ndarray`.
 
 Writing a 3-element array (Python: list, tuple or np.array; Lua: array, table) is also supported.
 
@@ -244,14 +262,63 @@ print(sim.Matrix:ismatrix(x))        -- true
 print(sim.Matrix:ismatrix(x, 3, 1))  -- true
 ```
 
+## <a id="matrix"></a><a id="matrixArray"></a>matrix
+
+```python
+x = sim.Matrix(2, 2, [10.0, 20.0, 30.0, 40.0])
+x = sim.Matrix([[10.0, 20.0], [30.0, 40.0]])
+
+# also np.array([[10.0, 20.0], [30.0, 40.0]]), dtype=float) is sometimes accepted
+
+# matrix-matrix multiplication:
+x @ x
+
+# matrix-vector multiplication:
+x @ sim.Vector([1, 1])
+
+# refer to numpy documentation for all operations supported by numpy.ndarray
+
+# checking type:
+print(isinstance(x, sim.Matrix))  # True
+print(isinstance(x, np.ndarray))  # True (sim.Matrix extends np.ndarray)
+
+# supports all numpy.array operations
+print(x.shape == (2, 2))  # True
+```
+
+```lua
+x = sim.Matrix(2, 2, {10.0, 20.0, 30.0, 40.0})
+x = sim.Matrix{{10.0, 20.0}, {30.0, 40.0}}
+
+-- matrix-matrix multiplication:
+x * x
+
+-- matrix-vector multiplication:
+x * sim.Vector([1, 1])
+
+-- refer to simEigen documentation for all operations supported by sim.Matrix
+
+-- checking type:
+print(isinstance(x, sim.Matrix))     -- true
+print(sim.Matrix:ismatrix(x))        -- true
+print(sim.Matrix:ismatrix(x, 2, 2))  -- true
+```
+
 ## <a id="quaternion"></a><a id="quaternionArray"></a>quaternion
 
-A unit quaternion.
+A unit quaternion, i.e. a 4D vector with unitary norm, representing a rotation in 3D space. It is represented by the `sim.Quaternion` class.
 
 ```python
 x = sim.Quaternion([0.0, 0.0, 0.0, 1.0])
 
 # also np.array([0.0, 0.0, 0.0, 1.0]), dtype=float) is sometimes accepted
+
+# rotating a vector:
+y = sim.Vector([1.0, 0.0, -1.0])
+z = x @ y
+
+# rotate a quaternion: (i.e. compose rotations)
+h = sim.Quaternion([0, 1, 0, 0]) @ sim.Quaternion([0, 0, -1, 0])
 
 # checking type:
 print(isinstance(x, sim.Quaternion))  # True
@@ -261,7 +328,14 @@ print(x.shape == (4,))  # True
 ```
 
 ```lua
-x = sim.Quaternion({0.0, 0.0, 0.0, 1.0})
+x = sim.Quaternion{0.0, 0.0, 0.0, 1.0}
+
+-- rotating a vector:
+y = sim.Vector{1.0, 0.0, -1.0}
+z = x * y
+
+-- rotate a quaternion: (i.e. compose rotations)
+h = sim.Quaternion{0, 1, 0, 0} * sim.Quaternion{0, 0, -1, 0}
 
 -- checking type:
 print(isinstance(x, sim.Quaternion))  -- true
@@ -269,10 +343,17 @@ print(isinstance(x, sim.Quaternion))  -- true
 
 ## <a id="pose"></a><a id="poseArray"></a>pose
 
-A pose is the concatenation of a 3D vector with a quaternion, resulting in a 7D vector.
+A pose is the concatenation of a `vector3` with a `quaternion`, resulting in a 7D vector. It is represented by the `sim.Pose` class.
 
 ```python
 x = sim.Pose([0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0])
+
+# transforming a vector:
+y = sim.Vector([1.0, 0.0, -1.0])
+z = x @ y
+
+# transform a pose: (i.e. compose transformations)
+sim.Pose([0, 0.5, 0, 0, 1, 0, 0]) @ sim.Pose([-0.3, 0, 0, 1, 0, 0, 0])
 
 # also np.array([0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0]), dtype=float) is sometimes accepted
 
@@ -284,38 +365,22 @@ print(x.shape == (7,))  # True
 ```
 
 ```lua
-x = sim.Pose({0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0})
+x = sim.Pose{0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0}
+
+-- transforming a vector:
+y = sim.Vector{1.0, 0.0, -1.0}
+z = x * y
+
+-- transform a pose: (i.e. compose transformations)
+sim.Pose{0, 0.5, 0, 0, 1, 0, 0} * sim.Pose{-0.3, 0, 0, 1, 0, 0, 0}
 
 -- checking type:
 print(isinstance(x, sim.Pose))  -- true
 ```
 
-## <a id="matrix"></a><a id="matrixArray"></a>matrix
-
-```python
-x = sim.Matrix(2, 2, [10.0, 20.0, 30.0, 40.0])
-x = sim.Matrix([[10.0, 20.0], [30.0, 40.0]])
-
-# also np.array([[10.0, 20.0], [30.0, 40.0]]), dtype=float) is sometimes accepted
-
-# checking type:
-print(isinstance(x, sim.Matrix))  # True
-
-# supports all numpy.array operations
-print(x.shape == (2, 2))  # True
-```
-
-```lua
-x = sim.Matrix(2, 2, {10.0, 20.0, 30.0, 40.0})
-x = sim.Matrix{{10.0, 20.0}, {30.0, 40.0}}
-
--- checking type:
-print(isinstance(x, sim.Matrix))     -- true
-print(sim.Matrix:ismatrix(x))        -- true
-print(sim.Matrix:ismatrix(x, 2, 2))  -- true
-```
-
 ## <a id="boolArray"></a>bool[]
+
+An array of `bool` values.
 
 ```python
 x = np.array([True, False], dtype=bool)
@@ -327,6 +392,8 @@ x = {true, false}
 
 ## <a id="intArray"></a>int[]
 
+An array of `int` values.
+
 ```python
 x = np.array([1, 2], dtype=int)
 ```
@@ -336,6 +403,8 @@ x = {1, 2}
 ```
 
 ## <a id="floatArray"></a>float[]
+
+An array of `float` values.
 
 ```python
 x = np.array([1.23, 2.34], dtype=float)
@@ -347,6 +416,8 @@ x = {1.23, 2.34}
 
 ## <a id="stringArray"></a>string[]
 
+An array of `string` values.
+
 ```python
 x = ['hello', 'world']
 ```
@@ -355,7 +426,11 @@ x = ['hello', 'world']
 x = {'hello', 'world'}
 ```
 
-## <a id="handleArray"></a>sim.Object[]
+## <a id="handleArray"></a>handle[]
+
+An array of object handles, represented as `sim.ObjectArray`.
+
+Writing an `int[]` value to a `handle[]` property is also supported.
 
 ```python
 x = sim.ObjectArray([10, 11, 12])
@@ -365,7 +440,7 @@ print(isinstance(x, sim.ObjectArray))  # True
 ```
 
 ```lua
-x = sim.ObjectArray({1, 2})
+x = sim.ObjectArray{1, 2}
 
 -- checking type:
 print(isinstance(x, sim.ObjectArray))  -- true
@@ -373,18 +448,22 @@ print(isinstance(x, sim.ObjectArray))  -- true
 
 ## <a id="luaObjectArray"></a>Lua object array
 
+An array of Lua objects, see [Lua object](#luaObject) above.
+
 ```python
-# a list of Lua object items
+x = [...]
 ```
 
 ```lua
--- table of Lua object items
+x = {...}
 ```
 
 ## <a id="mapArray"></a>map[]
 
+An array of `map` objects, see [`map`](#map) above.
+
 ```python
-x = [{'John': 1, 'Bella': 2}, {'output': 'hello'}]
+x = [{'John': 1, 'Bella': sim.Object(2)}, {'output': 'hello'}]
 ```
 
 ```lua
