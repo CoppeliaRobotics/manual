@@ -45,13 +45,13 @@ a=4 -- variable a is now 4!
 - Lua allows multiple assignments. The syntax for assignments defines a list of variables on the left side and a list of expressions on the right side. The elements in both lists are separated by commas:
 
 ```lua
-x,y,z = myTable[1],myTable[2],myTable[3]
+x, y, z = 1, true, 'str'
 ```
 
 - **If** control structure (by example):
 
 ```lua
-if value1==value2 then
+if value1 == value2 then
     print('value1 and value2 are same!')
 end
 ```
@@ -59,7 +59,7 @@ end
 - **For** control structure (by example):
 
 ```lua
-for i=1,4,1 do -- count from 1 to 4 with increments of 1
+for i = 1, 4 do -- count from 1 to 4
     print(i)
 end
 ```
@@ -67,45 +67,47 @@ end
 - **While** control structure (by example):
 
 ```lua
-i=0
-while i~=4 do
-    i=i+1
+i = 0
+while i ~= 4 do
+    i = i + 1
 end
 ```
 
 - **Repeat** control structure (by example):
 
 ```lua
-i=0
+i = 0
 repeat
-    i=i+1
-until i==4
+    i = i + 1
+until i == 4
 ```
 
 - **Table** operations (by example):
 
 ```lua
-myTable={'firstValue',2,3} -- builds a table with 3 values
+myTable = {'firstValue', 2, 3} -- builds a table with 3 values
 
 print(myTable[1]) -- prints the first element in the table
 
-table.insert(myTable,4) -- appends the number 4 to the table
+table.insert(myTable, 4) -- appends the number 4 to the table
 ```
 
 - Concatenation (by example):
 
 ```lua
-a='hello'
-b=' world'
-c=a..b -- c contains 'hello world'
+a = 'hello'
+b = ' world'
+c = a .. b -- c contains 'hello world'
 ```
 
-- Length operator #:
+- Length operator `#`:
 
 ```lua
-stringLength=#'hello world'
+str = 'hello world'
+strLength = #str
 
-tableSize=#{1,2,3,4,5}
+tbl = {1, 2, 3, 4, 5}
+tblSize = #tbl
 ```
 
 ## <a id="bitwiseOperators"></a>Bitwise operators
