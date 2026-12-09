@@ -29,13 +29,13 @@ def sysCall_sensing():
 #luaExec initTimeout = 60 
 
 # run a specific Python executable:
-#luaExec pythonExecutable = 'c:/python38/python.exe'
+#luaExec interpreterExecutable = 'c:/python312/python.exe'
 
 # add more Python module search paths:
 #luaExec additionalPaths = {'c:/path1', 'c:/path2'}
 
 # add more paths to search for the include file:
-#luaExec additionalIncludePaths = {'c:/Python38', 'c:/path2'}
+#luaExec additionalIncludePaths = {'c:/python312', 'c:/path2'}
 
 # add a Lua function:
 '''luaExec
