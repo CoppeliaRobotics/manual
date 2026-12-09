@@ -1,4 +1,4 @@
-# regular API constants
+# Regular API constants
 
 ## <a id="generalObjectTypes"></a>General object types
 

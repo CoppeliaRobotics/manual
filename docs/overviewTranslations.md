@@ -5,7 +5,7 @@
 [CoppeliaSim](http://coppeliarobotics.com) is the Swiss army knife among robotics simulators:
 
 - Cross-platform (Windows, MacOSX, Linux)
-- [6 programming approaches](writingCode.md#sixMethods) ([embedded scripts](scripts.md), [plugins](plugins.md), [add-ons](addOns.md), [ROS nodes](rosInterfaces.md), or [remote API](remoteApiOverview.md) clients)
+- [6 programming approaches](writingCode.md#sixMethods) ([embedded scripts](scripts.md), [plugins](plugins.md), [add-ons](addOns.md), [ROS nodes](ros2Interface.md), or [remote API](remoteApiOverview.md) clients)
 - 6 programming languages ([C/C++](apiFunctions.md), [Python](zmqRemoteApiOverview.md), [Java](zmqRemoteApiOverview.md), [Lua](apiFunctions.md), [Matlab](zmqRemoteApiOverview.md), and [Octave](zmqRemoteApiOverview.md))
 - More than [1000 methods and properties](apiFunctions.md)
 - [5 physics engines](dynamicsModule.md) ([MuJoCo](https://mujoco.org/), [ODE](http://www.ode.org/), [Bullet](http://www.bulletphysics.org/), [Vortex](https://www.cm-labs.com/vortex-studio/), [Newton](http://www.newtondynamics.com))
@@ -31,7 +31,7 @@ robot, robotics, simulator, simulation, kinematics, dynamics, path planning, min
 [CoppeliaSim](http://coppeliarobotics.com) ist das Schweizer Taschenmesser unter den Roboter-Simulatoren: Sie werden keinen Simulator mit mehr Funktionalität oder umfangreicheren APIs finden:
 
 - Plattformübergreifend (Windows, MacOS, Linux)
-- [6 Programmieransätze](writingCode.md#sixMethods) ([eingebettete Skripte](scripts.md), [Plugins](plugins.md), [Add-ons](addOns.md), [ROS Knoten](rosInterfaces.md), oder [Remote API](remoteApiOverview.md) Clients)
+- [6 Programmieransätze](writingCode.md#sixMethods) ([eingebettete Skripte](scripts.md), [Plugins](plugins.md), [Add-ons](addOns.md), [ROS Knoten](ros2Interface.md), oder [Remote API](remoteApiOverview.md) Clients)
 - 6 Programmiersprachen ([C/C++](apiFunctions.md), [Python](zmqRemoteApiOverview.md), [Java](zmqRemoteApiOverview.md), [Lua](apiFunctions.md), [Matlab](zmqRemoteApiOverview.md), und [Octave](zmqRemoteApiOverview.md))
 - Mehr als [1000 Methoden und Eigenschaften](apiFunctions.md)
 - [5 Physik engines](dynamicsModule.md) ([MuJoCo](https://mujoco.org/), [ODE](http://www.ode.org/), [Bullet](http://www.bulletphysics.org/), [Vortex](https://www.cm-labs.com/vortex-studio/), [Newton](http://www.newtondynamics.com))
@@ -57,7 +57,7 @@ roboter, robotik, simulator, simulation, kinematik, dynamik, bahnplanung, kleins
 [CoppeliaSim](http://coppeliarobotics.com) est le couteau suisse parmi les simulateurs de robots: vous ne trouverez pas un simulateur avec plus de fonctions ou une API plus élaborée:
 
 - Disponible sur Windows, MacOSX et Linux
-- [6 modes de programmation](writingCode.md#sixMethods) ([scripts intégrés](scripts.md), [plugins](plugins.md), [add-ons](addOns.md), [nœuds ROS](rosInterfaces.md), ou clients "[Remote API"](remoteApiOverview.md))
+- [6 modes de programmation](writingCode.md#sixMethods) ([scripts intégrés](scripts.md), [plugins](plugins.md), [add-ons](addOns.md), [nœuds ROS](ros2Interface.md), ou clients "[Remote API"](remoteApiOverview.md))
 - 6 langages de programmation ([C/C++](apiFunctions.md), [Python](zmqRemoteApiOverview.md), [Java](zmqRemoteApiOverview.md), [Lua](apiFunctions.md), [Matlab](zmqRemoteApiOverview.md), et [Octave](zmqRemoteApiOverview.md))
 - Plus de [1000 méthodes et propriétés](apiFunctions.md)
 - [5 moteurs physiques](dynamicsModule.md) ([MuJoCo](https://mujoco.org/), [ODE](http://www.ode.org/), [Bullet](http://www.bulletphysics.org/), [Vortex](https://www.cm-labs.com/vortex-studio/), [Newton](http://www.newtondynamics.com))
@@ -83,7 +83,7 @@ robot, robotique, simulateur, simulation, cinématique, dynamique, planification
 [CoppeliaSim](http://coppeliarobotics.com) è il coltellino svizzero tra i simulatori di robot: non troverete un simulatore con più funzioni, più caratteristiche, o API così elaborate:
 
 - Multipiattaforma (Windows, MacOS, Linux)
-- [6 differenti approcci di programmazione](writingCode.md#sixMethods) ([script incorporati](scripts.md), [plugin](plugins.md), [add-on](addOns.md), [nodi ROS](rosInterfaces.md), o client [API remote](remoteApiOverview.md))
+- [6 differenti approcci di programmazione](writingCode.md#sixMethods) ([script incorporati](scripts.md), [plugin](plugins.md), [add-on](addOns.md), [nodi ROS](ros2Interface.md), o client [API remote](remoteApiOverview.md))
 - 6 linguaggi di programmazione ([C/C++](apiFunctions.md), [Python](zmqRemoteApiOverview.md), [Java](zmqRemoteApiOverview.md), [Lua](apiFunctions.md), [Matlab](zmqRemoteApiOverview.md) e [Octave](zmqRemoteApiOverview.md))
 - Più di [1000 metodi e proprietà](apiFunctions.md)
 - [5 Motori di fisica](dynamicsModule.md) ([MuJoCo](https://mujoco.org/), [ODE](http://www.ode.org/), [Bullet](http://www.bulletphysics.org/), [Vortex](https://www.cm-labs.com/vortex-studio/), [Newton](http://www.newtondynamics.com))
@@ -109,7 +109,7 @@ robot, robotica, simulatore, simulazione, cinematica, dinamica, pianificazione d
 [CoppeliaSim](http://coppeliarobotics.com) es la navaja suiza entre los simuladores de robots: usted no encontrará un simulador con más funciones, recursos o APIs más elaborados:
 
 - Multiplataforma (Windows, MacOS, Linux)
-- [6 enfoques de programación](writingCode.md#sixMethods) ([scripts incrustados](scripts.md), [plugins](plugins.md), [add-ons](addOns.md), [nodos ROS](rosInterfaces.md), o [APIs de clientes remotos](remoteApiOverview.md))
+- [6 enfoques de programación](writingCode.md#sixMethods) ([scripts incrustados](scripts.md), [plugins](plugins.md), [add-ons](addOns.md), [nodos ROS](ros2Interface.md), o [APIs de clientes remotos](remoteApiOverview.md))
 - 6 lenguajes de programación ([C/C++](apiFunctions.md), [Python](zmqRemoteApiOverview.md), [Java](zmqRemoteApiOverview.md), [Lua](apiFunctions.md), [Matlab](zmqRemoteApiOverview.md) o [Octave](zmqRemoteApiOverview.md))
 - Más de [1000 métodos y propiedades](apiFunctions.md)
 - [5 motores físicos](dynamicsModule.md) ([MuJoCo](https://mujoco.org/), [ODE](http://www.ode.org/), [Bullet](http://www.bulletphysics.org/), [Vortex](https://www.cm-labs.com/vortex-studio/), [Newton](http://www.newtondynamics.com))
@@ -135,7 +135,7 @@ robot, robótica, simulador, simulación, cinemática, dinámica, planificación
 [CoppeliaSim](http://coppeliarobotics.com), robot simülatörleri arasında tam bir "İsviçre çakısı"dır; daha fazla fonksiyon içeren, daha özellikli ve bu kadar çok özel API içeren bir simülatör daha bulamazsınız:
 
 - Çapraz platform (Windows, MacOS, Linux)
-- [6 programlama yaklaşımı](writingCode.md#sixMethods) ([gömülü script'ler](scripts.md), [plugin'ler](plugins.md), [add-on'lar](addOns.md), [ROS node'lar](rosInterfaces.md), [uzak API](remoteApiOverview.md))
+- [6 programlama yaklaşımı](writingCode.md#sixMethods) ([gömülü script'ler](scripts.md), [plugin'ler](plugins.md), [add-on'lar](addOns.md), [ROS node'lar](ros2Interface.md), [uzak API](remoteApiOverview.md))
 - 6 programlama dili ([C/C++](apiFunctions.md), [Python](zmqRemoteApiOverview.md), [Java](zmqRemoteApiOverview.md), [Lua](apiFunctions.md), [Matlab](zmqRemoteApiOverview.md) ve [Octave](zmqRemoteApiOverview.md))
 - [1000'den fazla metot ve özellik](apiFunctions.md)
 - [5 fizik motoru](dynamicsModule.md) ([MuJoCo](https://mujoco.org/), [ODE](http://www.ode.org/), [Bullet](http://www.bulletphysics.org/), [Vortex](https://www.cm-labs.com/vortex-studio/), [Newton](http://www.newtondynamics.com))
@@ -163,7 +163,7 @@ robot, robotik, simülatör, simülasyon, kinematik, dinamik, güzergah planlama
 [CoppeliaSim](http://coppeliarobotics.com) é o canivete suíço entre os simuladores de robôs: você não vai encontrar um simulador com mais funções, recursos ou APIs mais elaborados:
 
 - Plataforma Híbrida (Windows, MacOS, Linux)
-- [6 abordagens de programação](writingCode.md#sixMethods) ([scripts embutidos](scripts.md), [plugins](plugins.md), [add-ons](addOns.md), [nós ROS](rosInterfaces.md), ou [APIs de clientes remotos](remoteApiOverview.md))
+- [6 abordagens de programação](writingCode.md#sixMethods) ([scripts embutidos](scripts.md), [plugins](plugins.md), [add-ons](addOns.md), [nós ROS](ros2Interface.md), ou [APIs de clientes remotos](remoteApiOverview.md))
 - 6 linguagens de programação ([C/C++](apiFunctions.md), [Python](zmqRemoteApiOverview.md), [Java](zmqRemoteApiOverview.md), [Lua](apiFunctions.md), [Matlab](zmqRemoteApiOverview.md) e [Octave](zmqRemoteApiOverview.md))
 - Mais de [1000 métodos e propriedades](apiFunctions.md)
 - [5 motores de física](dynamicsModule.md) ([MuJoCo](https://mujoco.org/), [ODE](http://www.ode.org/), [Bullet](http://www.bulletphysics.org/), [Vortex](https://www.cm-labs.com/vortex-studio/), [Newton](http://www.newtondynamics.com))
@@ -189,7 +189,7 @@ robô, robótica, simulador, simulação, cinemática, dinâmica, planejamento d
 [CoppeliaSim](http://coppeliarobotics.com)は他に類を見ない多くの機能と特長、精巧なAPIを備えたアーミーナイフのようなロボットシミュレータです。
 
 - 複数のOSに対応するクロスプラットフォーム
-- [6つのプログラム手法](writingCode.md#sixMethods) ([組込みスクリプト](scripts.md)[、プラグイン](plugins.md)、[<a id="result_box2"></a>アドオン](addOns.md)、[ROSノード](rosInterfaces.md)、[リモートAPI](remoteApiOverview.md)クライアント)
+- [6つのプログラム手法](writingCode.md#sixMethods) ([組込みスクリプト](scripts.md)[、プラグイン](plugins.md)、[<a id="result_box2"></a>アドオン](addOns.md)、[ROSノード](ros2Interface.md)、[リモートAPI](remoteApiOverview.md)クライアント)
 - 7つのプログラム言語 ([C/C++](apiFunctions.md)、[Python](zmqRemoteApiOverview.md)、[Java](zmqRemoteApiOverview.md)、[Matlab](zmqRemoteApiOverview.md)、[Octave](zmqRemoteApiOverview.md))
 - [1000以上のメソッドとプロパティ](apiFunctions.md)
 - [5つの物理演算エンジン](dynamicsModule.md) ([MuJoCo](https://mujoco.org/), [ODE](http://www.ode.org/), [Bullet](http://www.bulletphysics.org/), [Vortex](https://www.cm-labs.com/vortex-studio/), [Newton](http://www.newtondynamics.com))
@@ -215,7 +215,7 @@ robô, robótica, simulador, simulação, cinemática, dinâmica, planejamento d
 [CoppeliaSim](http://coppeliarobotics.com) 은 로봇 시뮬레이터 중에서 마치 스위스 군용 나이프와 같습니다.: 다음과 같은 수 많은 기능과 특징, 그리고 정교한 API를 갖추고 있습니다:
 
 - 크로스 플랫폼 지원 (윈도우즈, 맥OS, 리눅스)
-- [6 개의 프로그래밍 방식 가능](writingCode.md#sixMethods) ([내장 스크립트](scripts.md), [플러그인](plugins.md), [부가 기능](addOns.md), [ROS 노드](rosInterfaces.md), [원격 API 클라이언트](remoteApiOverview.md) )
+- [6 개의 프로그래밍 방식 가능](writingCode.md#sixMethods) ([내장 스크립트](scripts.md), [플러그인](plugins.md), [부가 기능](addOns.md), [ROS 노드](ros2Interface.md), [원격 API 클라이언트](remoteApiOverview.md) )
 - 6 종류의 컴퓨터 프로그래밍 언어 지원 ([C/C++](apiFunctions.md), [Python](zmqRemoteApiOverview.md), [Java](zmqRemoteApiOverview.md), [Lua](apiFunctions.md), [Matlab](zmqRemoteApiOverview.md), [Octave](zmqRemoteApiOverview.md))
 - [1000개 이상의 메소드 및 속성 지원](apiFunctions.md)
 - [5개의 물리 엔진](dynamicsModule.md) ([MuJoCo](https://mujoco.org/), [ODE](http://www.ode.org/), [Bullet](http://www.bulletphysics.org/), [Vortex](https://www.cm-labs.com/vortex-studio/), [Newton](http://www.newtondynamics.com))
@@ -267,7 +267,7 @@ robô, robótica, simulador, simulação, cinemática, dinâmica, planejamento d
 [CoppeliaSim](http://coppeliarobotics.com) 是機器人模擬軟體中的瑞士刀,您再也找不到支援更多功能,更多特色或有更詳盡的應用程式介面的機器人模擬軟體:
 
 - 跨平台支援(Windows, MacOSX, Linux)
-- [支援六種撰寫程式的方式](writingCode.md#sixMethods) ([嵌入式腳本](scripts.md)、[插件](plugins.md)、[附加組件](addOns.md)、[ROS節點](rosInterfaces.md)、[遠端客戶端應用程式介面](remoteApiOverview.md))
+- [支援六種撰寫程式的方式](writingCode.md#sixMethods) ([嵌入式腳本](scripts.md)、[插件](plugins.md)、[附加組件](addOns.md)、[ROS節點](ros2Interface.md)、[遠端客戶端應用程式介面](remoteApiOverview.md))
 - 支援6種程式語言 ([C/C++](apiFunctions.md)、[Python](zmqRemoteApiOverview.md)、[Java](zmqRemoteApiOverview.md)、[Lua](apiFunctions.md)、[Matlab](zmqRemoteApiOverview.md)、和[Octave](zmqRemoteApiOverview.md))
 - [1000種以上的方法與屬性](apiFunctions.md)
 - [支援5種物理引擎](dynamicsModule.md) ([MuJoCo](https://mujoco.org/), [ODE](http://www.ode.org/), [Bullet](http://www.bulletphysics.org/), [Vortex](https://www.cm-labs.com/vortex-studio/), [Newton](http://www.newtondynamics.com))

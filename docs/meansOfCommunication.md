@@ -11,7 +11,7 @@ You can send or receive data via:
 - [Remote API](remoteApiOverview.md)
 - [Broadcasting a message](#simBroadcastMsg)
 - [Events](#events)
-- [ROS](rosInterfaces.md)
+- [ROS](ros2Interface.md)
 - [ZeroMQ](#zmq)
 - [WebSocket](#ws)
 - [Sockets](#sockets)
@@ -52,7 +52,7 @@ A [script](scripts.md) function can be called from within the same script, and a
 
 - From other scripts: refer to [`script:callFunction`](sim-2/script_callFunction.md), [`script:getFunctions`](sim-2/script_getFunctions.md) or [`script:executeString`](sim-2/script_executeString.md).
 - From a plugin: refer to [`simCallScriptFunctionEx`](sim-2/simCallScriptFunctionEx_cpp.md).
-- From a [ROS](rosInterfaces.md) client, via a callback mechanism.
+- From a [ROS](ros2Interface.md) client, via a callback mechanism.
 - From a [remote API](remoteApiOverview.md) client.
 
 The called script function can perform various tasks, then return some data to the caller. However, it is important not to perform lengthy tasks within the called function, as everything comes to a halt during that time. Lengthy tasks should instead be triggered only via [`script:callFunction`](sim-2/script_callFunction.md), then processed within a sysCall_thread [system callback](callbackFunctions.md) section.

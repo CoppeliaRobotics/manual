@@ -216,6 +216,6 @@ The gripper knew how to attach itself because it was configured during its model
 
 *[Attached robot]*
 
-Now we could add further items to our robot, such as sensors. At some point, we might also want to attach [embedded scripts](scripts.md) to our model, to control its behavior or configure it for various purposes. In that case, we should make sure to understand [how object handles are accessed from embedded scripts](accessingSceneObjects.md). We can also control/access/interface our model from a [plugin](plugins.md), a [remote API](remoteApiOverview.md) client, a [ROS](rosInterfaces.md) node, or an [add-on](addOns.md).
+Now we could add further items to our robot, such as sensors. At some point, we might also want to attach [embedded scripts](scripts.md) to our model, to control its behavior or configure it for various purposes. In that case, we should make sure to understand [how object handles are accessed from embedded scripts](accessingSceneObjects.md). We can also control/access/interface our model from a [plugin](plugins.md), a [remote API](remoteApiOverview.md) client, a [ROS](ros2Interface.md) node, or an [add-on](addOns.md).
 
 Finally, we make sure that we have reverted the changes made during the robot and gripper attachment, collapse the hierarchy tree of our robot model, select the base of our model, then save it with [File > Save model as...]. If we save it in the *model* folder, the model will be available in the [model browser](userInterface.md#ModelBrowser). See also [`sceneObject:saveModel`](sim-2/sceneObject_saveModel.md).

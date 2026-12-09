@@ -1,4 +1,4 @@
-# regular API constants ([sim-2](apisOverview.md))
+# Regular API constants ([sim-2](apisOverview.md))
 
 This page lists all constants/enums related to the regular API, version 2 (version 1 can be found [here](apiConstants-1.md)).
 

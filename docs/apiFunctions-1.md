@@ -1,7 +1,10 @@
 # Regular API reference ([sim-1](apisOverview.md))
 
-This page lists all functions related to the regular API version 1. Methods, properties and functions related to the regular API version 2 can be found [here](apiFunctions.md).  
-Unless explicitly stated otherwise, all values passed to or returned from the regular API use SI units: meters, kilograms, seconds, and **radians**, or combinations thereof. Constants/enums related to the regular API version 1 can be found [here](apiConstants-1.md).
+This page lists all functions of the regular API version 1. The related constants and enums are listed [here](apiConstants-1.md).
+
+Methods, properties and functions related to the regular API version 2 can be found [here](apiFunctions.md).
+
+Unless explicitly stated otherwise, all values passed to or returned from the regular API use SI units: meters, kilograms, seconds, and **radians**, or combinations thereof.
 
 ## <a id="fileOperations"></a>File operations
 

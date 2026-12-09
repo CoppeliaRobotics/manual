@@ -56,7 +56,7 @@ For more information on plugins, refer to the following repositories:
 - [simSkel](https://github.com/CoppeliaRobotics/simSkel): similar to simSkeleton above, but where a lot of redundant code is automatically generated. Ideal for larger projects.
 - [simVision](https://github.com/CoppeliaRobotics/simVision): a plugin that handles specific vision tasks (e.g. simulation of LIDAR sensors, or simulation of an omnidirectional camera).
 - [simBubble](https://github.com/CoppeliaRobotics/simBubble): illustrates how to add customized script functions and how to handle several specific [models](models.md). Refer also to the [related plugin tutorial](pluginTutorial.md).
-- [simROS](https://github.com/CoppeliaRobotics/simROS): the ROS package allowing you to build the [ROS Interface](rosInterf.md) for CoppeliaSim.
+- [simROS](https://github.com/CoppeliaRobotics/simROS): the ROS package allowing you to build the [ROS Interface](ros2Interface.md) for CoppeliaSim.
 - [simROS2](https://github.com/CoppeliaRobotics/simROS2): the ROS 2 package allowing you to build the [ROS 2 Interface](ros2Interface.md) for CoppeliaSim.
 
 CoppeliaSim plugins may be published under any license.

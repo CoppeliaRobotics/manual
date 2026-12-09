@@ -6,7 +6,7 @@ In both cases, the path to the object can often be simplified. You may also use 
 
 ## <a id="fromUnassociatedCode"></a>Access from *unassociated* code
 
-*Unassociated* code is code that is not from a [script object](scriptObjects.md). This includes all the code written for [plugins](plugins.md), [add-ons](addOns.md), [remote API](remoteApiOverview.md) clients, external [ROS](rosInterfaces.md) nodes, and [the main script](mainScript.md).
+*Unassociated* code is code that is not from a [script object](scriptObjects.md). This includes all the code written for [plugins](plugins.md), [add-ons](addOns.md), [remote API](remoteApiOverview.md) clients, external [ROS](ros2Interface.md) nodes, and [the main script](mainScript.md).
 
 In that case, you simply specify the object's **absolute** path, to retrieve it:
 

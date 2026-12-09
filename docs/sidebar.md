@@ -106,11 +106,8 @@
     - [Remote API](remoteApiOverview.md)
       - [ZeroMQ remote API](zmqRemoteApiOverview.md)
       - [WebSocket remote API](wsRemoteApiOverview.md)
-    - [ROS Interfaces](rosInterfaces.md)
-      - [ROS Interface](rosInterf.md)
-        - simROS API reference
-      - [ROS 2 Interface](ros2Interface.md)
-        - simROS2 API reference
+    - [ROS Interface](ros2Interface.md)
+      - simROS2 API reference
     - simZMQ API reference
     - simWS API reference
   - [Paths/trajectories](pathsAndTrajectories.md)
@@ -174,9 +171,7 @@
   - [Inverse kinematics tutorial](inverseKinematicsTutorial.md)
   - [External controller tutorial](externalControllerTutorial.md)
   - [Plugin tutorial](pluginTutorial.md)
-  - [ROS tutorials](rosTutorial.md)
-    - [ROS tutorial](ros1Tutorial.md)
-    - [ROS 2 tutorial](ros2Tutorial.md)
+  - [ROS tutorial](rosTutorial.md)
 - [Compiling CoppeliaSim](compilingCoppeliaSim.md)
 
 ## Additional pages
