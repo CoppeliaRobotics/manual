@@ -126,7 +126,7 @@ x = sim.Object(1)
 print(isinstance(x, sim.Object))  -- true
 ```
 
-## <a id="luaObject"></a>Lua object
+## <a id="luaObject"></a>luaObject
 
 A Lua object (in Lua: any table with a metatable; in Python: a proxy object to operate on an object living in the Lua interpreter).
 
@@ -169,19 +169,19 @@ print(type(f) == 'function')  -- true
 
 ## <a id="color"></a><a id="colorArray"></a>color
 
-A color is a list of 3 float values in 0..1 range, representing the RGB channel values. It is represented by the `sim.Color` class.
+A color is a list of 4 float values in 0..1 range, representing the RGBA channel values. It is represented by the `sim.Color` class.
 
-Writing an array-like value (in Python: tuple, list or numpy.array; in Lua: an `array` or `table`) of 3 elements to a *color* property is also supported.
+Writing an array-like value (in Python: tuple, list or numpy.array; in Lua: an `array` or `table`) of 3 or 4 elements to a *color* property is also supported.
 
 ```python
-x = sim.Color([1.0, 0.5, 0.0])
+x = sim.Color([1.0, 0.5, 0.0])  # alpha defaults to 1.0
 
 # checking type:
 print(isinstance(x, sim.Color))  # True
 ```
 
 ```lua
-x = sim.Color{1.0, 0.5, 0.0}
+x = sim.Color{1.0, 0.5, 0.0}  -- alpha defaults to 1.0
 x = sim.Color('red')
 
 -- checking type:
@@ -262,10 +262,13 @@ print(sim.Matrix:ismatrix(x))        -- true
 print(sim.Matrix:ismatrix(x, 3, 1))  -- true
 ```
 
+See also [positions and orientations](positionOrientationTransformation.md).
+
 ## <a id="matrix"></a><a id="matrixArray"></a>matrix
 
 ```python
-x = sim.Matrix(2, 2, [10.0, 20.0, 30.0, 40.0])
+x = sim.Matrix(2, 2, [10.0, 20.0, 30.0, 40.0])  # data is in row-major order by default
+x = sim.Matrix(2, 2, [10.0, 30.0, 20.0, 40.0], order='F')
 x = sim.Matrix([[10.0, 20.0], [30.0, 40.0]])
 
 # also np.array([[10.0, 20.0], [30.0, 40.0]]), dtype=float) is sometimes accepted
@@ -287,7 +290,8 @@ print(x.shape == (2, 2))  # True
 ```
 
 ```lua
-x = sim.Matrix(2, 2, {10.0, 20.0, 30.0, 40.0})
+x = sim.Matrix(2, 2, {10.0, 20.0, 30.0, 40.0})  -- data in row-major order is the default
+x = sim.Matrix(2, 2, {10.0, 30.0, 20.0, 40.0}, simEigen.dataOrder.columnMajor)
 x = sim.Matrix{{10.0, 20.0}, {30.0, 40.0}}
 
 -- matrix-matrix multiplication:
@@ -303,6 +307,8 @@ print(isinstance(x, sim.Matrix))     -- true
 print(sim.Matrix:ismatrix(x))        -- true
 print(sim.Matrix:ismatrix(x, 2, 2))  -- true
 ```
+
+See also [positions and orientations](positionOrientationTransformation.md).
 
 ## <a id="quaternion"></a><a id="quaternionArray"></a>quaternion
 
@@ -341,6 +347,8 @@ h = sim.Quaternion{0, 1, 0, 0} * sim.Quaternion{0, 0, -1, 0}
 print(isinstance(x, sim.Quaternion))  -- true
 ```
 
+See also [positions and orientations](positionOrientationTransformation.md).
+
 ## <a id="pose"></a><a id="poseArray"></a>pose
 
 A pose is the concatenation of a `vector3` with a `quaternion`, resulting in a 7D vector. It is represented by the `sim.Pose` class.
@@ -377,6 +385,8 @@ sim.Pose{0, 0.5, 0, 0, 1, 0, 0} * sim.Pose{-0.3, 0, 0, 1, 0, 0, 0}
 -- checking type:
 print(isinstance(x, sim.Pose))  -- true
 ```
+
+See also [positions and orientations](positionOrientationTransformation.md).
 
 ## <a id="boolArray"></a>bool[]
 
@@ -446,9 +456,9 @@ x = sim.ObjectArray{1, 2}
 print(isinstance(x, sim.ObjectArray))  -- true
 ```
 
-## <a id="luaObjectArray"></a>Lua object array
+## <a id="luaObjectArray"></a>luaObject[]
 
-An array of Lua objects, see [Lua object](#luaObject) above.
+An array of Lua objects, see [`luaObject`](#luaObject) above.
 
 ```python
 x = [...]
