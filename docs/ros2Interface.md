@@ -19,7 +19,7 @@ Following is an example of a [vision sensor](visionSensors.md) ROS2 publisher:
 
 ```lua
 import 'sim-2'
-import 'simROS'
+import 'simROS2'
 
 function sysCall_init()
     visionSensor = sim.self:getObject('/Vision_sensor')
@@ -53,7 +53,7 @@ Following is the subscriber pendant:
 
 ```lua
 import 'sim-2'
-import 'simROS'
+import 'simROS2'
 
 function sysCall_init()
     -- Enable an image subscriber:
