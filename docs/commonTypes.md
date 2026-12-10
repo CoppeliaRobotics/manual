@@ -351,10 +351,17 @@ See also [positions and orientations](positionOrientationTransformation.md).
 
 ## <a id="pose"></a><a id="poseArray"></a>pose
 
-A pose is the concatenation of a `vector3` with a `quaternion`, resulting in a 7D vector. It is represented by the `sim.Pose` class.
+A pose is the combination of a position (`vector3`) and an orientation (`quaternion`), also expressed as a 7D vector. It is represented by the `sim.Pose` class.
+
+It has fields `t` and `q` to provide access to the position and orientation part respectively.
 
 ```python
 x = sim.Pose([0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0])
+x = sim.Pose(sim.Vector([0.0, 0.0, 0.0]), sim.Quaternion([0.0, 0.0, 0.0, 1.0]))
+print(x.t)  # sim.Vector([0.0, 0.0, 0.0])
+print(x.q)  # sim.Quaternion([0.0, 0.0, 0.0, 1.0])
+
+# also np.array([0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0]), dtype=float) is sometimes accepted
 
 # transforming a vector:
 y = sim.Vector([1.0, 0.0, -1.0])
@@ -362,8 +369,6 @@ z = x @ y
 
 # transform a pose: (i.e. compose transformations)
 sim.Pose([0, 0.5, 0, 0, 1, 0, 0]) @ sim.Pose([-0.3, 0, 0, 1, 0, 0, 0])
-
-# also np.array([0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0]), dtype=float) is sometimes accepted
 
 # checking type:
 print(isinstance(x, sim.Pose))  # True
@@ -374,6 +379,9 @@ print(x.shape == (7,))  # True
 
 ```lua
 x = sim.Pose{0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0}
+x = sim.Pose(sim.Vector{0.0, 0.0, 0.0}, sim.Quaternion{0.0, 0.0, 0.0, 1.0})
+print(x.t)  -- sim.Vector{0.0, 0.0, 0.0}
+print(x.q)  -- sim.Quaternion{0.0, 0.0, 0.0, 1.0}
 
 -- transforming a vector:
 y = sim.Vector{1.0, 0.0, -1.0}
