@@ -4,7 +4,7 @@ The user manual is included in the downloadable CoppeliaSim packages
 
 ![](images/CoppeliaSim.png)
 
-Version 4.11
+*[Version 4.11]*
 
 ![](images/welcome.png)
 
