@@ -1111,10 +1111,10 @@ def buildApiFunctionsMarkdown(items, docsDir):
 
     blocks = [
         '# Regular API reference ([sim-2](apisOverview.md))',
-        'This page lists all methods, properties and functions related to the regular API.  \n'
+        'This page lists all methods, properties and functions of the regular API version 2. The related constants and enums are listed [here](apiConstants.md). \n'
         'Unless explicitly stated otherwise, all values passed to or returned from the '
         'regular API use SI units: meters, kilograms, seconds, and **radians**, or '
-        'combinations thereof:',
+        'combinations thereof.',
         '- [Methods and properties](#methodsAndProperties)\n'
         '- [Functions (C/C++)](#functions)',
         '---',
