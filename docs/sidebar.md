@@ -182,11 +182,4 @@
 
 ## Additional pages
 
-- Deprecated stuff
-  - [PyRep](PyRep.md)
-  - [regular API constants](apiConstants-1.md)
-  - [regular API reference](apiFunctions-1.md)
-  - [Object Parameter IDs](objectParameterIDs.md)
-  - [BlueZero Interface](blueZeroPlugin.md)
-- [Forward/backward compatibility](compatibility.md)
-- [Script objects](newScriptObjects.md)
+- [PyRep](PyRep.md)
