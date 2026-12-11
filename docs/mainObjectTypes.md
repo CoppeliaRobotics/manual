@@ -8,7 +8,7 @@
     - <a id="customObject"></a>[customObject](apiFunctions.md#methodsAndProperties_customObject)
       - <a id="console"></a>[console](apiFunctions.md#methodsAndProperties_console)
       - <a id="textEditor"></a>[textEditor](apiFunctions.md#methodsAndProperties_textEditor)
-    - <a id="script"></a>[Script](apiFunctions.md#methodsAndProperties_script) (sim.self within that script)
+    - <a id="script"></a>[script](apiFunctions.md#methodsAndProperties_script) (sim.self within that script)
     - <a id="mesh"></a>[mesh](apiFunctions.md#methodsAndProperties_mesh)
     - <a id="textureData"></a>[textureData](apiFunctions.md#methodsAndProperties_textureData)
     - <a id="sceneObject"></a>[sceneObject](apiFunctions.md#methodsAndProperties_sceneObject)
