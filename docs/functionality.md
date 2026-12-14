@@ -14,4 +14,4 @@ CoppeliaSim offers powerful functions enabled by CoppeliaSim itself, enabled via
 - [Custom user interfaces](customUIPlugin.md)
 - [Import/Export](importExport.md)
 - [Commands/settings](commandLine.md)
-- [Miscellaneous](miscellaneousFunctionality.md)
+- [Functionality from plugins and modules](pluginsAndModules.md)
