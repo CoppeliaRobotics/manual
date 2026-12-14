@@ -94,7 +94,7 @@
   - [Kinematics](kinematics.md)
     - [Solving IK and FK tasks](solvingIkAndFk.md)
     - [Kinematics plugin](kinematicsPlugin.md)
-      - simIK API reference
+      - [API reference](apiFunctions.md#methodsAndProperties_IK)
     - [Coppelia kinematics routines](coppeliaKinematicsRoutines.md)
       - [API reference](coppeliaKinematicsRoutines/coppeliaKinematicsRoutines-api.md)
   - [Dynamics](dynamicsModule.md)
@@ -108,32 +108,32 @@
     - [Remote API](remoteApiOverview.md)
       - [ZeroMQ remote API](zmqRemoteApiOverview.md)
       - [WebSocket remote API](wsRemoteApiOverview.md)
-    - [ROS Interface](ros2Interface.md)
-      - simROS2 API reference
-    - simZMQ API reference
-    - simWS API reference
+    - [ROS2 Interface](ros2Interface.md)
+      - [simROS2 API reference](simROS2/simROS2.md)
+    - [simZMQ API reference](simZMQ/simZMQ.md)
+    - [simWS API reference](simWS/simWS.md)
   - [Paths/trajectories](pathsAndTrajectories.md)
   - [Path planning](pathAndMotionPlanningModules.md)
-    - simOMPL API reference
+    - [simOMPL API reference](simOMPL/simOMPL.md)
   - [Synthetic vision](syntheticVision.md)
-    - simIM API reference
-    - simVision API reference
+    - [simIM API reference](simIM/simIM.md)
+    - [simVision API reference](simVision/simVision.md)
   - [Custom user interfaces](customUIPlugin.md)
-    - simUI API reference
-    - simUI XML syntax
-    - simQML API reference
+    - [simUI API reference](simUI/simUI.md)
+    - [simUI XML syntax](simUI/simUI-widgets.md)
+    - [simQML API reference](simQML/simQML.md)
   - [Import/export](importExport.md)
     - [XML format](xmlFormat.md)
     - URDF format
-      - simURDF API reference
+      - [simURDF API reference](simURDF/simURDF.md)
     - SDF format
-      - simSDF API reference
+      - [simSDF API reference](simSDF/simSDF.md)
     - [Video exporter](aviRecorder.md)
-    - simAssimp API reference
-    - simGLTF API reference
-    - simLDraw API reference
+    - [simAssimp API reference](simAssimp/simAssimp.md)
+    - [simGLTF API reference](simGLTF/simGLTF.md)
+    - [simLDraw API reference](simLDraw/simLDraw.md)
   - [Commands/setting](commandLine.md)
-    - simCmd API reference
+    - [simCmd API reference](simCmd/simCmd.md)
   - [Plugins and modules](pluginsAndModules.md)
     - [sim-1](apiFunctions-1.md)
     - [sim-2](apiFunctions.md)

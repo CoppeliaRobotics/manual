@@ -14,7 +14,7 @@ The following plugins and modules also ship with CoppeliaSim:
 - [GLTF plugin](simGLTF/simGLTF.md) (GLTF export)
 - [ICP plugin](simICP/simICP.md) (point cloud matching)
 - [IGL plugin](simIGL/simIGL.md) (libigl-based geometry processing)
-- [IK-1 plugin](simIK-1/simIK.md) (inverse kinematics version 1, based on functions)
+- [IK-1 plugin](simIK-1/simIK-1.md) (inverse kinematics version 1, based on functions)
 - [IK-2 module](apiFunctions.md#methodsAndProperties_IK) (inverse kinematics version 2, based on classes)
 - [Motion module](apiFunctions.md#methodsAndProperties_Motion) (various motion classes)
 - [Path module](apiFunctions.md#methodsAndProperties_Path) (Path manipulation class)
