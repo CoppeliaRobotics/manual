@@ -170,10 +170,10 @@ This page lists all constants/enums related to the regular API, version 2 (versi
 ### <a id="propertyType"></a>Property types
 
 - `sim.propertyType.null`
-- `sim.propertyType.boolean`
-- `sim.propertyType.int32`
-- `sim.propertyType.int64`
-- `sim.propertyType.real`
+- `sim.propertyType.bool`
+- `sim.propertyType.int`
+- `sim.propertyType.long`
+- `sim.propertyType.float`
 - `sim.propertyType.string`
 - `sim.propertyType.buffer`
 - `sim.propertyType.handle`
@@ -183,16 +183,16 @@ This page lists all constants/enums related to the regular API, version 2 (versi
 - `sim.propertyType.matrix`
 - `sim.propertyType.color`
 - `sim.propertyType.method`
-- `sim.propertyType.int32Array`
-- `sim.propertyType.int64Array`
-- `sim.propertyType.realArray`
+- `sim.propertyType.intArray`
+- `sim.propertyType.longArray`
+- `sim.propertyType.floatArray`
 - `sim.propertyType.handleArray`
 - `sim.propertyType.stringArray`
 - `sim.propertyType.array`
 - `sim.propertyType.table`
 - `sim.propertyType.map`
 - `sim.propertyType.group`
-- `sim.propertyType.enumeration`
+- `sim.propertyType.enum`
 
 ### <a id="propertyFlags"></a>Property flags
 
