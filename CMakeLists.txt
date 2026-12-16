@@ -25,9 +25,17 @@ endif()
 set(MANUAL_SIM2_MD_DIR ${CMAKE_CURRENT_BINARY_DIR}/generated/docs/sim-2)
 set(MANUAL_API_INDEX_MD ${CMAKE_CURRENT_BINARY_DIR}/generated/docs/apiFunctions.md)
 
+file(GLOB_RECURSE MANUAL_DOCS_FILES CONFIGURE_DEPENDS
+    "${CMAKE_CURRENT_SOURCE_DIR}/docs/*"
+)
 add_custom_command(
     OUTPUT ${MANUAL_API_INDEX_MD}
     BYPRODUCTS ${MANUAL_SIM2_MD_DIR}
+    DEPENDS
+        ${CMAKE_CURRENT_SOURCE_DIR}/scripts/generate_md.py
+        ${COPPELIASIM_INCLUDE_DIR}/sim/objects.xml
+        ${COPPELIASIM_INCLUDE_DIR}/sim/functions.xml
+        ${MANUAL_DOCS_FILES}
     COMMAND ${CMAKE_COMMAND} -E make_directory ${MANUAL_SIM2_MD_DIR}
     COMMAND ${Python3_EXECUTABLE}
         ${CMAKE_CURRENT_SOURCE_DIR}/scripts/generate_md.py
