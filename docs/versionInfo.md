@@ -37,7 +37,7 @@ Version history:
 - Support for the legacy remote API, deprecated since CoppeliaSim V4.3, has been dropped
 - Mesh properties mesh.vertices, mesh.normals and mesh.textureCoordinates are now per-vertex and column-major data (instead of previously per-triangle-corner and row-major data). Old code relying on these will break and should be adjusted accordingly
 - Simplified the [simulation state machine](simulation.md#states) by dropping support for the following simulation states: sim.simulation_advancing_firstafterstop, sim.simulation_advancing_lastbeforepause, sim.simulation_advancing_firstafterpause and sim.simulation_advancing_abouttostop
-- Added [`simPushMatrixOntoStack`](sim-2/simPushMatrixOntoStack_cpp.md) and [`simGetStackMatrix`](sim-2/simGetStackMatrix_cpp.md) API functions
+- Added several C-side API functions: [`simPushHandleOntoStack`](sim-2/simPushHandleOntoStack_cpp.md), [`simGetStackHandleValue`](sim-2/simGetStackHandleValue_cpp.md), [`simPushHandleTableOntoStack`](sim-2/simPushHandleTableOntoStack_cpp.md), [`simGetStackHandleTable`](sim-2/simGetStackHandleTable_cpp.md), [`simPushVector3OntoStack`](sim-2/simPushVector3OntoStack_cpp.md), [`simGetStackVector3Value`](sim-2/simGetStackVector3Value_cpp.md), [`simPushMatrixOntoStack`](sim-2/simPushMatrixOntoStack_cpp.md), [`simGetStackMatrixValue`](sim-2/simGetStackMatrixValue_cpp.md), [`simPushQuaternionOntoStack`](sim-2/simPushQuaternionOntoStack_cpp.md), [`simGetStackQuaternionValue`](sim-2/simGetStackQuaternionValue_cpp.md), [`simPushPoseOntoStack`](sim-2/simPushPoseOntoStack_cpp.md), [`simGetStackPoseValue`](sim-2/simGetStackPoseValue_cpp.md), [`simPushColor4OntoStack`](sim-2/simPushColor4OntoStack_cpp.md), [`simGetStackColor4Value`](sim-2/simGetStackColor4Value_cpp.md)
 - checkargs.lua: backwards incompatible change: if you used option `default=NIL`, it should be changed to `default_nil=true`
 - simUI now tries to keep windows inside screen's visible area (i.e. in `simUI.create()` and `simUI.setPosition()`). Old behavior can be invoked with `keep-in-visible-area="false"` XML attribute of &lt;ui> element, or by passing `keepInVisibleArea=false` (last arg) to `simUI.setPosition(...)`.
 
@@ -48,9 +48,13 @@ Version history:
 *[Matrix operations in CoppeliaSim's statusbar using the Eigen plugin]*
 
 - Fixed several bugs. Thanks to Philippe Juhel and Ziwen Zhao for noticing them or helping to resolve them
+
 - Set MuJoCo default *armature* value to 0.0 to avoid confusion (was mistakenly set to 2.0 in V4.9 rev.0, and changed to 0.0 in V4.9 rev.6): the user is in charge of appropriately adjusting that value for simulation stability
+
 - Added the sysCall_afterLoad [callback function](callbackFunctions.md) (called after a scene was loaded)
+
 - Added a [plugin for MIDI I/O](simMIDI/simMIDI.md)
+
 - Added a [plugin for events filtering](simEvents/simEvents.md) that can be used to setup advanced filtering, e.g.:
 
   ```lua
@@ -73,9 +77,13 @@ Version history:
       })
   end
   ```
+
 - The [WebSockets plugin](simWS/simWS.md) now supports both client and server operation
+
 - Added a very fast linear algebra library for vector and math operations implemented in the [Eigen plugin](simEigen/simEigen.md) based on the popular [Eigen](https://eigen.tuxfamily.org/) C++ library
+
 - Added demo scene inverseDynamics.ttt, which features a serial manipulator controlled in various ways via inverse dynamics
+
 - Improved the demo scene *motorControllerExamples.ttt*, illustrating a better custom controller (force, velocity or position)
 
 ## <a id="coppeliaSim4.9.0"></a>CoppeliaSim V4.9.0 (January 10th 2025)
