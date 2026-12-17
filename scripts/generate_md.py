@@ -805,7 +805,13 @@ class PageBuilder:
         rawType = param['type']
         if itemKind == 'function':
             return inlineCode(rawType)
-        display = escapeAngles(transformTypeForLanguages(rawType, language))
+        # Basic types keep their plain name here too (and link to the section
+        # of commonTypes.md that explains the Lua/Python mapping); the other
+        # types spell out the per-language class.
+        if rawType.split('[', 1)[0] in synopsisPlainTypes:
+            display = escapeAngles(rawType)
+        else:
+            display = escapeAngles(transformTypeForLanguages(rawType, language))
         return typeLink(display, rawType)
 
     def parameterBullet(self, param, itemKind, language, showDefault=True):
