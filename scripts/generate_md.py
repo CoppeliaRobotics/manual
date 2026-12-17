@@ -38,10 +38,26 @@ from __future__ import annotations
 
 import argparse
 import re
+import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
 from bs4 import BeautifulSoup, NavigableString, Tag
+
+# A dimension written with a Latin "x" instead of the times sign "×", e.g.
+# "4x5" instead of "4×5". The pattern is deliberately loose (a single
+# alphanumeric character on each side of the x, as a whole word): it also
+# matches words such as "txt", "exe" or "Vx0", so it only prints a warning.
+dimensionXRe = re.compile(r'\b[0-9a-zA-Z]x[0-9a-zA-Z]\b')
+
+
+def warnPossibleDimensions(text, label):
+    """Print a warning for "x" that maybe should be the "×" character."""
+    for lineNo, line in enumerate(text.splitlines(), 1):
+        for match in dimensionXRe.finditer(line):
+            print(f'Warning: {label}:{lineNo}: "{match.group(0)}" '
+                  f'maybe should be a "×"', file=sys.stderr)
+
 
 # Human-readable names of the API categories.
 # Maintained here rather than derived from the XML, which only stores the ids.
@@ -1248,7 +1264,9 @@ def main():
     if args.index_output:
         indexPath = Path(args.index_output)
         indexPath.parent.mkdir(parents=True, exist_ok=True)
-        indexPath.write_text(buildApiFunctionsMarkdown(items, docsDir), encoding='utf-8')
+        indexMarkdown = buildApiFunctionsMarkdown(items, docsDir)
+        indexPath.write_text(indexMarkdown, encoding='utf-8')
+        warnPossibleDimensions(indexMarkdown, indexPath.name)
         print(f'Generated the API reference index page in {indexPath}')
 
     # Start from a clean directory so that pages of removed XML items do not
@@ -1275,6 +1293,7 @@ def main():
 
         page = outputDir / (filename[:-4] + '.md')
         page.write_text(markdown, encoding='utf-8')
+        warnPossibleDimensions(markdown, page.name)
         counts[kind] += 1
         if args.verbose:
             print(f'  wrote {page}')

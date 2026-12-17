@@ -610,7 +610,7 @@ Version history:
 - Completed the documentation of the motion planning functionality.
 - Added a new simulation scene that illustrates motion planning and grasping: *scenes/motionPlanningAndGraspingDemo.ttt*.
 - Added a new plugin (*simVision*) in charge of various tasks. Currently, it exports 2 custom Lua functions to handle spherical vision sensors and anaglyph stereo cameras. The plugin source code is located [here](https://github.com/CoppeliaRobotics/simVision).
-- Added a simulation model of a spherical camera, which features a 360x180 view of the scene: *models/components/sensors/spherical vision sensor.ttm*.
+- Added a simulation model of a spherical camera, which features a 360×180 view of the scene: *models/components/sensors/spherical vision sensor.ttm*.
 - Added a simulation model of an anaglyph stereo camera, which generates anaglyphic images (e.g. red-cyan coded images): *models/components/sensors/anaglyph stereo vision.ttm*.
 
 ## <a id="3.1.0"></a>V-REP V3.1.0 (January 20th 2014)

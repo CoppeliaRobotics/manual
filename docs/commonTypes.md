@@ -258,7 +258,7 @@ See also [positions and orientations](positionOrientationTransformation.md).
 
 ## <a id="vector3"></a><a id="vector3Array"></a>vector3
 
-A 3D vector, which is the same as a 3x1 matrix.
+A 3D vector, which is the same as a 3×1 matrix.
 
 It is represented by a `sim.Vector(3, {x, y, z})` value, i.e. a `sim.Matrix(3, 1, {x, y, z})` value.
 

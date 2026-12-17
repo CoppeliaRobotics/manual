@@ -49,7 +49,7 @@ local axis, angle = q:axisangle(q2)
 
 ## <a id="rotation"></a>Rotation matrices
 
-A [rotation matrix](https://en.wikipedia.org/wiki/Rotation_matrix) is a 3x3 matrix:
+A [rotation matrix](https://en.wikipedia.org/wiki/Rotation_matrix) is a 3×3 matrix:
 
 $$
 R = \begin{bmatrix}
@@ -77,7 +77,7 @@ local axis, angle = q:axisangle(q2)
 
 ## <a id="transformation"></a>Transformation matrices
 
-A [transformation matrix](https://en.wikipedia.org/wiki/Transformation_matrix) is a 4x4 matrix:
+A [transformation matrix](https://en.wikipedia.org/wiki/Transformation_matrix) is a 4×4 matrix:
 
 $$
 T =
@@ -95,7 +95,7 @@ X_z & Y_z & Z_z & Pos_z \\
 \end{bmatrix}
 $$
 
-The first 3x3 elements of the matrix represent a [rotation matrix](#rotation).
+The first 3×3 elements of the matrix represent a [rotation matrix](#rotation).
 
 The transformation matrix describes a frame-frame transformation in 3D space.
 
