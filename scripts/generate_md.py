@@ -126,7 +126,7 @@ commonTypeAnchors = {
     'map': 'map',
     'bool': 'bool',
     'int': 'int',
-    'long': 'int',
+    'long': 'long',
     'float': 'float',
     'string': 'string',
     'any': 'any',

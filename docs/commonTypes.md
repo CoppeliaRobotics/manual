@@ -24,9 +24,9 @@ z = not x or y
 print(type(x) == 'boolean')  -- true
 ```
 
-## <a id="int"></a>int
+## <a id="int"></a><a id="long"></a>int
 
-An integer number.
+An integer number. `long` (and `long[]`) is the 64-bit variant, used for values such as handles, PIDs and object UIDs; in Lua and Python it is an ordinary integer.
 
 ```python
 x = 1
@@ -408,9 +408,9 @@ x = np.array([True, False], dtype=bool)
 x = {true, false}
 ```
 
-## <a id="intArray"></a>int[]
+## <a id="intArray"></a><a id="longArray"></a>int[]
 
-An array of `int` values.
+An array of `int` values (see also `long[]`).
 
 ```python
 x = np.array([1, 2], dtype=int)
