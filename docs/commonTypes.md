@@ -224,11 +224,43 @@ x = {a = 1}
 print(type(x) == 'table')  -- true
 ```
 
+## <a id="vector"></a><a id="vectorArray"></a>vector
+
+A real vector of arbitrary length n, which is the same as an n×1 matrix.
+
+It is represented by a `sim.Vector(n, {v1, v2, ..., vn})` value, i.e. a `sim.Matrix(n, 1, {v1, v2, ..., vn})` value.
+
+In Python, `sim.Matrix` is a subclass of `numpy.ndarray`.
+
+Writing an n-element array (Python: list, tuple or np.array; Lua: array, table) is also supported.
+
+```python
+x = sim.Vector([10.0, 20.0, 30.0, 40.0])
+x = sim.Matrix([[10.0], [20.0], [30.0], [40.0]])
+
+# checking type:
+print(isinstance(x, sim.Matrix))  # True
+
+# supports all numpy.array operations
+print(x.shape == (4, 1))  # True
+```
+
+```lua
+x = sim.Vector{10.0, 20.0, 30.0, 40.0}
+x = sim.Matrix{{10.0}, {20.0}, {30.0}, {40.0}}
+
+-- checking type:
+print(isinstance(x, sim.Matrix))     -- true
+print(sim.Matrix:isvector(x, 4))     -- true
+```
+
+See also [positions and orientations](positionOrientationTransformation.md).
+
 ## <a id="vector3"></a><a id="vector3Array"></a>vector3
 
 A 3D vector, which is the same as a 3x1 matrix.
 
-It is represented by the `sim.Matrix` class, with a size of 3x1 (3 rows, 1 column).
+It is represented by a `sim.Vector(3, {x, y, z})` value, i.e. a `sim.Matrix(3, 1, {x, y, z})` value.
 
 In Python, `sim.Matrix` is a subclass of `numpy.ndarray`.
 

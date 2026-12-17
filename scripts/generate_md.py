@@ -158,12 +158,12 @@ pythonTypes = {
 }
 
 luaTypes = {
-    'vector': 'simEigen.Vector',
-    'vector3': 'simEigen.Vector<3>',
-    'quaternion': 'simEigen.quaternion',
-    'pose': 'simEigen.pose',
-    'matrix': 'simEigen.Matrix',
-    'color': 'Color',
+    'vector': 'sim.Vector',
+    'vector3': 'sim.Vector',
+    'quaternion': 'sim.Quaternion',
+    'pose': 'sim.Pose',
+    'matrix': 'sim.Matrix',
+    'color': 'sim.Color',
     'func': 'function',
     'map': 'table',
     'bool': 'bool',
@@ -276,20 +276,27 @@ def transformTypeForLanguage(paramType, language):
 
 
 # Basic types are shown with their plain, language-independent name in the
-# synopsis, instead of the language-specific spelling (simEigen.quaternion,
-# numpy.ndarray<float>[4], sim.Object[], list<sim.Object>[], ...). Array forms
-# ("handle[]", "float[3]", "long[]", ...) are written the same way.
-synopsisPlainTypes = {
+# synopsis, the parameter descriptions and the property Type section, instead
+# of the language-specific spelling (sim.Vector, numpy.ndarray<float>[4],
+# sim.Object[], list<sim.Object>[], ...). Array forms ("handle[]", "float[3]",
+# "long[]", ...) are written the same way. The classes they map to are only
+# described in docs/commonTypes.md, to which the type names link.
+basicTypes = {
     'int', 'long', 'float', 'string', 'bool', 'buffer', 'handle',
-    'vector3', 'matrix', 'quaternion', 'pose', 'color',
+    'vector', 'vector3', 'matrix', 'quaternion', 'pose', 'color',
 }
+
+
+def plainTypeName(paramType):
+    """Plain name of a basic type, or None when it is not a basic type."""
+    if paramType.split('[', 1)[0].strip() in basicTypes:
+        return paramType
+    return None
 
 
 def synopsisType(paramType, language):
     """Type as written in the synopsis: plain for the basic types."""
-    if paramType.split('[', 1)[0] in synopsisPlainTypes:
-        return paramType
-    return transformTypeForLanguage(paramType, language)
+    return plainTypeName(paramType) or transformTypeForLanguage(paramType, language)
 
 
 def transformTypeForLanguages(paramType, languages):
@@ -808,10 +815,8 @@ class PageBuilder:
         # Basic types keep their plain name here too (and link to the section
         # of commonTypes.md that explains the Lua/Python mapping); the other
         # types spell out the per-language class.
-        if rawType.split('[', 1)[0] in synopsisPlainTypes:
-            display = escapeAngles(rawType)
-        else:
-            display = escapeAngles(transformTypeForLanguages(rawType, language))
+        display = escapeAngles(plainTypeName(rawType)
+                               or transformTypeForLanguages(rawType, language))
         return typeLink(display, rawType)
 
     def parameterBullet(self, param, itemKind, language, showDefault=True):
@@ -976,8 +981,10 @@ class PageBuilder:
 
         description = getDescription(item, 'label')
 
+        # The Type section is language-neutral: show the API type itself (the
+        # link to commonTypes.md explains how it maps to Lua/Python).
         rawType = (item.get('type') or '').strip()
-        displayType = escapeAngles(transformTypeForLanguage(rawType, 'lua'))
+        displayType = escapeAngles(rawType)
         typeText = typeLink(displayType, rawType)
         enumType = getEnum(item)
         if enumType:
