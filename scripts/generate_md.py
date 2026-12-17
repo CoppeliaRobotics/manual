@@ -275,6 +275,23 @@ def transformTypeForLanguage(paramType, language):
     return retVal
 
 
+# Basic types are shown with their plain, language-independent name in the
+# synopsis, instead of the language-specific spelling (simEigen.quaternion,
+# numpy.ndarray<float>[4], sim.Object[], list<sim.Object>[], ...). Array forms
+# ("handle[]", "float[3]", "long[]", ...) are written the same way.
+synopsisPlainTypes = {
+    'int', 'long', 'float', 'string', 'bool', 'buffer', 'handle',
+    'vector3', 'matrix', 'quaternion', 'pose', 'color',
+}
+
+
+def synopsisType(paramType, language):
+    """Type as written in the synopsis: plain for the basic types."""
+    if paramType.split('[', 1)[0] in synopsisPlainTypes:
+        return paramType
+    return transformTypeForLanguage(paramType, language)
+
+
 def transformTypeForLanguages(paramType, languages):
     retVal = ''
     cnt = 0
@@ -353,10 +370,10 @@ def transformDefaultForLanguage(default, paramType, language):
 
 def prepareSynopsis(funcName, inputParams, outputParams, language, module=None):
     if language != 'c':
-        inputParams = [dict(p, type=transformTypeForLanguage(p['type'], language),
+        inputParams = [dict(p, type=synopsisType(p['type'], language),
                             default=transformDefaultForLanguage(p['default'], p['type'], language))
                        for p in inputParams]
-        outputParams = [dict(p, type=transformTypeForLanguage(p['type'], language))
+        outputParams = [dict(p, type=synopsisType(p['type'], language))
                         for p in outputParams]
 
     outputPart = ''
