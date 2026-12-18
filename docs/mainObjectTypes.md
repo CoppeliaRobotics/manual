@@ -2,7 +2,7 @@
 
 Two kinds of object exist: *sim objects* and *Lua objects*.
 
-*Sim objects* are defined in the CoppeliaSim core and are accessible by all plugins and scripts via the [properties API](properties.md). Base type is `object`, which holds properties and methods common to all objects. It is exposed to Lua and Python via the `sim.Object` class.
+*Sim objects* are defined in the CoppeliaSim core and are accessible by all plugins and scripts via the [properties API](properties.md). Base type is `object`, which holds properties and methods common to all objects. It is exposed to Lua and Python via the `sim.Object` class. Sim objects are identified by their handle (a unique numeric identfier) and thus the type [`handle`](commonTypes.md#handle) is used in properties and methods arguments to refer to an object.
 
 - <a id="object"></a>[`object`](apiFunctions.md#methodsAndProperties_object)
   - <a id="app"></a>[`app`](apiFunctions.md#methodsAndProperties_app) (singleton `sim.app`)
