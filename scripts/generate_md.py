@@ -415,7 +415,10 @@ def prepareSynopsis(funcName, inputParams, outputParams, language, module=None):
 
     synopsis = f"{outputPart}{funcName}({', '.join(inputArgs)})"
     if module:
-        synopsis = "import '" + module + "'\n" + synopsis
+        if language == 'python':
+            synopsis = "import " + module + "\n" + synopsis
+        else:
+            synopsis = "import '" + module + "'\n" + synopsis
     return synopsis
 
 
