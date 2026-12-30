@@ -433,6 +433,10 @@ See also [positions and orientations](positionOrientationTransformation.md).
 An array of `bool` values.
 
 ```python
+x = [True, False]
+
+# or also with numpy:
+
 x = np.array([True, False], dtype=bool)
 ```
 
@@ -445,6 +449,10 @@ x = {true, false}
 An array of `int` values (see also `long[]`).
 
 ```python
+x = [1, 2]
+
+# or also with numpy:
+
 x = np.array([1, 2], dtype=int)
 ```
 
@@ -457,6 +465,10 @@ x = {1, 2}
 An array of `float` values.
 
 ```python
+x = [1.23, 2.34]
+
+# or also with numpy:
+
 x = np.array([1.23, 2.34], dtype=float)
 ```
 
