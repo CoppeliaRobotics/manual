@@ -226,11 +226,9 @@ print(type(x) == 'table')  -- true
 
 ## <a id="vector"></a><a id="vectorArray"></a>vector
 
-A real vector of arbitrary length n, which is the same as an n×1 matrix.
+A real vector of arbitrary length N, which is the same as an N×1 matrix.
 
-It is represented by a `sim.Vector(n, {v1, v2, ..., vn})` value, i.e. a `sim.Matrix(n, 1, {v1, v2, ..., vn})` value.
-
-In Python, `sim.Matrix` is a subclass of `numpy.ndarray`.
+It is represented by a `sim.Vector(n, {v1, v2, ..., vn})` value, i.e. a `sim.Matrix(n, 1, {v1, v2, ..., vn})` value. See [`matrix`](#matrix) below.
 
 Writing an n-element array (Python: list, tuple or np.array; Lua: array, table) is also supported.
 
@@ -260,9 +258,7 @@ See also [positions and orientations](positionOrientationTransformation.md).
 
 A 3D vector, which is the same as a 3×1 matrix.
 
-It is represented by a `sim.Vector(3, {x, y, z})` value, i.e. a `sim.Matrix(3, 1, {x, y, z})` value.
-
-In Python, `sim.Matrix` is a subclass of `numpy.ndarray`.
+It is represented by a `sim.Vector(3, {x, y, z})` value, i.e. a `sim.Matrix(3, 1, {x, y, z})` value. See [`matrix`](#matrix) below.
 
 Writing a 3-element array (Python: list, tuple or np.array; Lua: array, table) is also supported.
 
@@ -297,6 +293,11 @@ print(sim.Matrix:ismatrix(x, 3, 1))  -- true
 See also [positions and orientations](positionOrientationTransformation.md).
 
 ## <a id="matrix"></a><a id="matrixArray"></a>matrix
+
+A matrix. It is represented by the `sim.Matrix` class.
+
+In Lua `sim.Matrix` is an alias for [`simEigen.Matrix`](simEigen/simEigen.md).
+In Python `sim.Matrix` is a subclass of numpy.array.
 
 ```python
 x = sim.Matrix(2, 2, [10.0, 20.0, 30.0, 40.0])  # data is in row-major order by default
@@ -346,6 +347,8 @@ See also [positions and orientations](positionOrientationTransformation.md).
 
 A unit quaternion, i.e. a 4D vector with unitary norm, representing a rotation in 3D space. It is represented by the `sim.Quaternion` class.
 
+In Lua `sim.Quaternion` is an alias for [`simEigen.Quaternion`](simEigen/simEigen.md).
+
 ```python
 x = sim.Quaternion([0.0, 0.0, 0.0, 1.0])
 
@@ -384,6 +387,8 @@ See also [positions and orientations](positionOrientationTransformation.md).
 ## <a id="pose"></a><a id="poseArray"></a>pose
 
 A pose is the combination of a position (`vector3`) and an orientation (`quaternion`), also expressed as a 7D vector. It is represented by the `sim.Pose` class.
+
+In Lua `sim.Pose` is an alias for [`simEigen.Pose`](simEigen/simEigen.md).
 
 It has fields `t` and `q` to provide access to the position and orientation part respectively.
 
