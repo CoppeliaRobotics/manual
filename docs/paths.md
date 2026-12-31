@@ -8,7 +8,7 @@ A path is a *pseudo* [scene object](objects.md), representing a succession of po
 
 Paths can be added to the [scene](scenes.md) with [Add > Path]. Refer also to [`sim.scene:createObject`](sim-2/scene_createObject.md). A path is composed of control points that define its curve in space. Control points can be shifted, copy/pasted or deleted.
 
-Path properties are set in its customization script. See also the [Path class](mainObjectTypes.md#Path), [`Path:new`](sim-2/Path_new.md) and [`Path:createShape`](sim-2/Path_createShape.md):
+Path properties are set in its customization script. See also the [sim.Path](mainObjectTypes.md#Path) class, [`sim.Path:new`](sim-2/Path_new.md) and [`sim.Path:createShape`](sim-2/Path_createShape.md):
 
 ![](images/squarePath.jpg)
 
@@ -44,8 +44,6 @@ To have an object follow a path in position and orientation, you could use the f
 
 ```lua
 import 'sim-2'
-import 'simEigen'
-import 'Path'
 
 function sysCall_init()
     objectToFollowPath = sim.self:getObject('..')
@@ -64,7 +62,7 @@ function sysCall_init()
     opt.ctrlPoints = {}
     opt.ctrlPoints.duplicateThreshold = 0.0
     opt.ctrlPoints.linearityTolerance = 0.0
-    path = Path(pathPts, opt)
+    path = sim.Path(pathPts, opt)
     totalLength = path:data().ctrlPoints.pathLength
     -- visualize the actual path being used:
     -- path:createMarkers()
@@ -74,7 +72,7 @@ function sysCall_thread()
     while true do
         posAlongPath = posAlongPath + velocity * sim.scene.simulation.timeStep
         local pointData = path:getPoint((posAlongPath / totalLength) % 1.0)
-        local pose = simEigen.Pose(pointData:data())
+        local pose = sim.Pose(pointData:data())
         objectToFollowPath:setPose(pose, {relativeToObject = pathObj})
         sim.self:step()
     end
